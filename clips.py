@@ -6,6 +6,9 @@ par l'épisode, carte de preuve JSON (source, début/fin, raison, verdict),
 falsificateur simple : coupe en pleine phrase détectée par énergie aux bornes
 -> verdict INCONNU affiché, jamais masqué. Rien n'est publié.
 Usage: python3 clips.py episode.mp4 [secondes=25] [nombre=3]
+Clips buzz 1 à 3 minutes : secondes entre 60 et 180, bornées à la durée
+source. Droits : ANIMOT_DROITS=mine|cc-by|cc0|permission seulement pour
+republier ; sinon la carte dit bloqué, commentaire original seulement.
 """
 import hashlib, json, math, os, re, struct, subprocess, sys
 
@@ -72,15 +75,23 @@ def main():
     secs = float(sys.argv[2]) if len(sys.argv) > 2 else 25
     nombre = int(sys.argv[3]) if len(sys.argv) > 3 else 3
     duree = probe(src)
+    secs = min(secs, duree)  # clip 1-3 min borné à la source, jamais inventé
+    droits = os.environ.get("ANIMOT_DROITS", "mine")
+    republication = droits in ("mine", "cc-by", "cc0", "permission")
     energie = energie_par_seconde(src, duree)
     scenes = changements_scene(src)
     moments = meilleurs_moments(energie, scenes, duree, secs, nombre)
     base = os.path.splitext(os.path.basename(src))[0]
     carte = {"source": os.path.basename(src), "duree_source_s": round(duree, 1),
-             "statut": "brouillon préparé, non publié", "clips": []}
+             "droits": droits, "republication_autorisee": republication,
+             "credit": os.environ.get("ANIMOT_CREDIT", ""),
+             "statut": "brouillon préparé, non publié" if republication
+                       else "bloqué droits, commentaire original seulement",
+             "clips": []}
     for i, (score, debut, voix, vie, silence) in enumerate(moments):
         out = f"{base}-clip{i+1}.mp4"
-        vf = (f"scale=720:1280,fade=t=in:st=0:d=0.4,"
+        vf = (f"scale=720:1280:force_original_aspect_ratio=increase,"
+              f"crop=720:1280,fade=t=in:st=0:d=0.4,"
               f"fade=t=out:st={secs-0.4:.2f}:d=0.4")
         subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-ss", f"{debut:.2f}",
             "-i", src, "-t", f"{secs:.2f}", "-vf", vf, "-c:v", "libx264",

@@ -77,6 +77,15 @@
     <h2 id="t-clips"></h2>
     <p class="petit" id="t-clips-text"></p>
     <div class="choix" id="clips"></div>
+    <h2 id="t-buzz"></h2>
+    <p class="petit" id="t-buzz-text"></p>
+    <p class="petit" id="buzz-sources"></p>
+    <input class="plein" id="buzz-titre" aria-label="Buzz video title">
+    <input class="plein" id="buzz-url" aria-label="Buzz video link" inputmode="url">
+    <input class="plein" id="buzz-vues" aria-label="Views" inputmode="numeric">
+    <div class="choix" id="buzz-droits"></div>
+    <div class="choix"><button id="buzz-analyser"></button></div>
+    <div id="buzz-resultat" role="status"></div>
     <div id="resultat" role="status"></div>
     <h2 id="t-wan"></h2>
     <p class="petit" id="t-wan-text"></p>
@@ -102,6 +111,7 @@
 <div id="toast" role="status"></div>
 
 <script src="social.js"></script>
+<script src="buzz.js"></script>
 <script src="wan.js"></script>
 <script>
   const T = {
@@ -114,6 +124,10 @@
       eps:[["animot-fruits-cinema2050-en.mp4","Cinema 2050 fruits"],["animot-episode-1-en.mp4","Animals"],
            ["animot-fruits-episode-1-en.mp4","Fruits"],["animot-plantes-episode-1-en.mp4","Plants"],["animot-episode-1.mp4","Animaux FR"]],
       clips:"✂ Best-moment clips", clipsText:"Smart clipping: voice energy + scene changes find the best moments. Vertical, subtitled, proof card. One touch, ready for your networks.", ready:"Ready for your networks", copy:"Copy", copied:"Copied!", download:"Download the episode",
+      buzz:"🔥 Buzz clipping 1-3 minutes", buzzText:"Pick a huge-audience video from the official doors below, paste its title, link and views, say whose it is. ANIMOT scores the buzz, checks the rights, and prepares your automatic 1-3 minute clip. Other people's videos are never republished without permission.",
+      buzzTitle:"Video title", buzzUrl:"Video link", buzzViews:"Views (number you read there)", buzzGo:"Score + prepare my clip",
+      buzzRights:[["mine","Mine"],["cc-by","Creative Commons"],["permission","Written permission"],["commentary","Someone else's"],["unknown","I don't know"]],
+      buzzScore:"Buzz score", buzzPlan:"Automatic clip plan", buzzCard:"Proof card",
       send:"Send this request to Muse: it makes the cartoon, then you publish with one touch. Nothing leaves without your yes.",
       wan:"Spectacular shot — Alibaba WAN 2.2",
       wanText:"One beautiful silent 5-second shot, free. Voices and mouths are added by ANIMOT. Free spaces need a free Hugging Face account; your token never goes to them.",
@@ -129,6 +143,10 @@
       eps:[["animot-fruits-cinema2050-en.mp4","Cinéma 2050 fruits"],["animot-episode-1-en.mp4","Animaux"],
            ["animot-fruits-episode-1-en.mp4","Fruits"],["animot-plantes-episode-1-en.mp4","Plantes"],["animot-episode-1.mp4","Animaux FR"]],
       clips:"✂ Clips meilleurs moments", clipsText:"Clipping intelligent : énergie de la voix + changements de scène trouvent les meilleurs moments. Vertical, sous-titré, carte de preuve. Un toucher, prêt pour tes réseaux.", ready:"Prêt pour tes réseaux", copy:"Copier", copied:"Copié !", download:"Télécharger l'épisode",
+      buzz:"🔥 Clipping buzz 1 à 3 minutes", buzzText:"Choisis une vidéo à énorme audience par les portes officielles ci-dessous, colle son titre, son lien et ses vues, dis à qui elle est. ANIMOT note le buzz, vérifie les droits et prépare ton clip automatique de 1 à 3 minutes. Les vidéos des autres ne sont jamais republiées sans autorisation.",
+      buzzTitle:"Titre de la vidéo", buzzUrl:"Lien de la vidéo", buzzViews:"Vues (le nombre que tu lis là-bas)", buzzGo:"Noter + préparer mon clip",
+      buzzRights:[["mine","À moi"],["cc-by","Creative Commons"],["permission","Autorisation écrite"],["commentary","À quelqu'un d'autre"],["unknown","Je ne sais pas"]],
+      buzzScore:"Score buzz", buzzPlan:"Plan du clip automatique", buzzCard:"Carte de preuve",
       send:"Envoie cette demande à Muse : il fabrique le dessin animé, puis tu publies en un toucher. Rien ne part sans ton oui.",
       wan:"Plan spectaculaire — Alibaba WAN 2.2",
       wanText:"Un beau plan muet de 5 secondes, gratuit. Voix et bouche ajoutées par ANIMOT. Les espaces gratuits demandent un compte Hugging Face gratuit ; ton jeton ne part jamais vers eux.",
@@ -137,7 +155,7 @@
       loaded:"Ta vidéo est à l'écran.", missing:"Cet épisode n'est pas encore en ligne : les vidéos lourdes restent hors de GitHub. Touche + pour charger ta vidéo, ou Créer et Muse le fabrique.", queue:n=>"File sur ton téléphone : "+n+" plan(s)."}
   };
   let lang = localStorage.getItem("animot-lang") || "en";
-  let castKey = "fruits", minutes = "1";
+  let castKey = "fruits", minutes = "1", buzzRights = "unknown";
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[<>&"]/g, "");
   function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("visible");
@@ -171,6 +189,13 @@
       ["animot-fruits-cinema2050-en-clip2.mp4","Clip 2 · 25s"],
       ["animot-fruits-cinema2050-en-clip3.mp4","Clip 3 · 25s"]],
       src=>chargerEpisode(src,true));
+    $("t-buzz").textContent=t.buzz; $("t-buzz-text").textContent=t.buzzText;
+    $("buzz-sources").innerHTML=AnimotBuzz.SOURCES.map(s=>
+      '<a href="'+s.url+'" target="_blank" rel="noopener">'+esc(s.label[lang])+"</a>").join(" · ");
+    $("buzz-titre").placeholder=t.buzzTitle; $("buzz-url").placeholder=t.buzzUrl;
+    $("buzz-vues").placeholder=t.buzzViews; $("buzz-analyser").textContent=t.buzzGo;
+    boutons("buzz-droits",t.buzzRights,v=>buzzRights=v); buzzRights="unknown";
+    document.querySelectorAll("#buzz-droits button").forEach(b=>b.classList.remove("actif"));
     $("t-wan").textContent=t.wan; $("t-wan-text").textContent=t.wanText;
     $("wan-preparer").textContent=t.wanPrepare; $("wan-copier").textContent=t.wanCopy;
     $("t-import").textContent=t.imported.replace(": ","");
@@ -212,6 +237,24 @@
       b.onclick=()=>copier(plateformes[Number(b.dataset.copie)][1]));
     if(!$("tiroir").classList.contains("ouvert")) $("outils").click();
     $("resultat").scrollIntoView({behavior:"smooth",block:"start"});
+  };
+  $("buzz-analyser").onclick=()=>{
+    const t=T[lang];
+    const a=AnimotBuzz.analyser({title:$("buzz-titre").value,url:$("buzz-url").value,
+      views:$("buzz-vues").value,rights:buzzRights,
+      license:buzzRights==="cc-by"?"Creative Commons BY (à vérifier sur la vidéo)":""},minutes,lang);
+    $("buzz-resultat").innerHTML=
+      '<div class="carte"><h3>'+t.buzzScore+" : "+a.score.total+"/100 · "+esc(a.score.tier)+"</h3>"+
+      "<pre>"+esc(a.droits.label)+(a.droits.credit?"\n"+esc(a.droits.credit):"")+"</pre>"+
+      "<p class='petit'>"+t.send+"</p><pre>"+esc(a.request)+"</pre>"+
+      '<button id="buzz-copie">'+t.copy+"</button></div>"+
+      '<div class="carte"><h3>'+t.buzzPlan+" · "+minutes+" min</h3><pre>"+
+      a.plan.map(s=>s.start+"s · "+s.seconds+"s · "+esc(s.name)).join("\n")+"</pre></div>"+
+      '<div class="carte"><h3>YouTube</h3><pre>'+esc(a.pack.youtube)+"</pre></div>"+
+      '<div class="carte"><h3>'+t.buzzCard+"</h3><pre>"+
+      esc(JSON.stringify(a.carte,null,2))+"</pre></div>";
+    $("buzz-copie").onclick=()=>copier(a.request);
+    $("buzz-resultat").scrollIntoView({behavior:"smooth",block:"start"});
   };
   const lireFile=()=>{try{return JSON.parse(localStorage.getItem("animot-wan-file")||"[]");}catch(e){return[];}};
   $("wan-preparer").onclick=()=>{
