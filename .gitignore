@@ -1,0 +1,4 @@
+audio.wav
+voix/*.wav
+__pycache__/
+*.pyc

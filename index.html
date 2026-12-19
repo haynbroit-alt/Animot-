@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10142e">
+<title>ANIMOT — one idea, one cartoon, ready for your networks</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  *{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+  body{background:#0b0e22;color:#fff;min-height:100dvh;display:flex;flex-direction:column;overflow-x:hidden}
+  header{display:flex;align-items:center;gap:8px;padding:12px 16px}
+  .logo{font-weight:900;letter-spacing:3px;font-size:20px}.logo span{color:#ffc766}
+  header small{color:#aab3dd;font-size:13px}
+  .langues{margin-left:auto;display:flex;gap:6px}
+  button{cursor:pointer}
+  .langues button{background:#1d2347;color:#fff;border:2px solid #39406e;border-radius:999px;padding:8px 14px;font-weight:800;min-height:44px}
+  .langues button.actif{border-color:#ffc766;background:#2a2f57}
+  /* Centre strictly free: only the cartoon, nothing stacked in the middle. */
+  main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:6px 16px}
+  video{width:min(300px,80vw);aspect-ratio:9/16;border-radius:24px;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+  #consigne{color:#cdd4f5;font-size:15px;text-align:center;max-width:420px;line-height:1.45}
+  .barre{position:sticky;bottom:0;background:rgba(11,14,34,.94);backdrop-filter:blur(10px);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+  .saisie{display:flex;gap:8px;align-items:center;background:#171c3d;border:2px solid #39406e;border-radius:999px;padding:6px}
+  .saisie input{flex:1;min-width:0;background:transparent;border:0;color:#fff;font-size:16px;padding:12px 10px;outline:none}
+  .rond{flex:0 0 auto;border:0;border-radius:999px;min-height:52px;padding:0 18px;font-size:16px;font-weight:900}
+  #plus{background:#1d2347;color:#fff;border:2px solid #39406e;width:52px;padding:0;font-size:24px}
+  #creer{background:#ffc766;color:#14100a}
+  #outils{background:#1d2347;color:#fff;border:2px solid #39406e}
+  .tiroir{display:none;max-height:52dvh;overflow:auto;padding:4px 2px 10px}
+  .tiroir.ouvert{display:block}
+  .tiroir h2{font-size:15px;color:#ffc766;margin:14px 4px 8px}
+  .choix{display:flex;gap:8px;flex-wrap:wrap}
+  .choix button{background:#1d2347;color:#fff;border:2px solid #39406e;border-radius:999px;padding:12px 16px;font-size:15px;font-weight:700;min-height:52px}
+  .choix button.actif{border-color:#ffc766;background:#2a2f57}
+  .carte{background:#171c3d;border:1px solid #39406e;border-radius:18px;padding:14px;margin-top:10px;line-height:1.5}
+  .carte h3{color:#ffc766;font-size:16px;margin-bottom:6px}
+  .carte pre{white-space:pre-wrap;font-family:inherit;font-size:14px;color:#e6eaff}
+  .carte button,.lien-bouton{background:#ffc766;color:#14100a;border:0;border-radius:999px;padding:12px 18px;font-size:15px;font-weight:900;min-height:52px;margin-top:10px;display:inline-block;text-decoration:none}
+  .carte button.secondaire{background:#1d2347;color:#fff;border:2px solid #39406e}
+  .petit{color:#aab3dd;font-size:13px;line-height:1.5}
+  textarea,input.plein{width:100%;background:#10142e;border:2px solid #39406e;color:#fff;border-radius:14px;padding:12px;font-size:16px;margin:6px 0}
+  a{color:#ffc766;font-weight:700}
+  #toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#ffc766;color:#14100a;font-weight:800;
+    border-radius:999px;padding:12px 20px;opacity:0;pointer-events:none;transition:opacity .25s;max-width:92vw;text-align:center;z-index:9}
+  #toast.visible{opacity:1}
+  /* Phone first: the idea field gets its own full row, buttons stay big below it.
+     On a 360px screen the one-row bar left only ~80px to type in. */
+  @media (max-width:520px){
+    header{padding:10px 12px}
+    header small{display:none}
+    video{width:min(270px,76vw)}
+    .saisie{flex-wrap:wrap;border-radius:24px}
+    .saisie input{order:-1;flex:1 1 100%;padding:12px 12px 4px}
+    #outils,#creer{flex:1}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">ANI<span>MOT</span></div><small id="t-tagline"></small>
+  <div class="langues" role="group" aria-label="Language">
+    <button id="lang-en" class="actif">EN</button><button id="lang-fr">FR</button>
+  </div>
+</header>
+
+<main>
+  <video id="lecteur" controls playsinline preload="metadata" src="animot-fruits-cinema2050-en.mp4"></video>
+  <p id="consigne"></p>
+</main>
+
+<div class="barre">
+  <div class="tiroir" id="tiroir" aria-label="Tools">
+    <h2 id="t-cast"></h2><div class="choix" id="personnages"></div>
+    <h2 id="t-duration"></h2><div class="choix" id="durees"></div>
+    <h2 id="t-episodes"></h2><div class="choix" id="episodes"></div>
+    <h2 id="t-clips"></h2>
+    <p class="petit" id="t-clips-text"></p>
+    <div class="choix" id="clips"></div>
+    <div id="resultat" role="status"></div>
+    <h2 id="t-wan"></h2>
+    <p class="petit" id="t-wan-text"></p>
+    <div class="choix">
+      <button id="wan-preparer"></button>
+      <button id="wan-copier"></button>
+    </div>
+    <textarea id="wan-demande" rows="5" readonly></textarea>
+    <p class="petit" id="wan-file" role="status"></p>
+    <p class="petit" id="wan-espaces"></p>
+    <label class="petit" id="t-import"></label>
+    <input class="plein" id="wan-import" type="file" accept="video/*">
+    <div id="wan-apercu"></div>
+  </div>
+  <div class="saisie">
+    <button id="plus" aria-label="Load a video">+</button>
+    <input id="idee" aria-label="Your idea">
+    <button id="outils" class="rond" aria-expanded="false"></button>
+    <button id="creer" class="rond"></button>
+  </div>
+  <input id="charger" type="file" accept="video/*" hidden>
+</div>
+<div id="toast" role="status"></div>
+
+<script src="social.js"></script>
+<script src="wan.js"></script>
+<script>
+  const T = {
+    en:{tagline:"everything talks", consigne:"One idea below, touch Create. Your cartoon and its social pack arrive ready. Nothing is published without your yes.",
+      idea:"Your idea… e.g. they look for the moon", create:"Create", tools:"Tools", close:"Close",
+      cast:"Who talks?", duration:"How long?", episodes:"Watch an episode",
+      casts:[["animals","🍎 Fruits & veggies"],["animals2","🐰 Animals"],["plants","🌿 Herbs & plants"],["objects","✨ Living objects"]],
+      castKeys:{animals:"fruits",animals2:"animals",plants:"plants",objects:"objects"},
+      durations:[["1","1 minute"],["2","2 minutes"],["3","3 minutes"]],
+      eps:[["Cinema 2050 fruits","animot-fruits-cinema2050-en.mp4"],["Animals","animot-episode-1-en.mp4"],
+           ["Fruits","animot-fruits-episode-1-en.mp4"],["Plants","animot-plantes-episode-1-en.mp4"],["Animaux FR","animot-episode-1.mp4"]],
+      clips:"✂ Best-moment clips", clipsText:"Smart clipping: voice energy + scene changes find the best moments. Vertical, subtitled, proof card. One touch, ready for your networks.", ready:"Ready for your networks", copy:"Copy", copied:"Copied!", download:"Download the episode",
+      send:"Send this request to Muse: it makes the cartoon, then you publish with one touch. Nothing leaves without your yes.",
+      wan:"Spectacular shot — Alibaba WAN 2.2",
+      wanText:"One beautiful silent 5-second shot, free. Voices and mouths are added by ANIMOT. Free spaces need a free Hugging Face account; your token never goes to them.",
+      wanPrepare:"Prepare the shot", wanCopy:"Copy the request", freeSpace:"Free space ",
+      imported:"Imported: ", importedEnd:". Send it to Muse for voices, mouths, subtitles.",
+      loaded:"Your video is on screen.", queue:n=>"Queue on your phone: "+n+" shot(s)."},
+    fr:{tagline:"tout le monde parle", consigne:"Une idée en bas, touche Créer. Ton dessin animé et son pack réseaux arrivent prêts. Rien n'est publié sans ton oui.",
+      idea:"Ton idée… ex : ils cherchent la lune", create:"Créer", tools:"Outils", close:"Fermer",
+      cast:"Qui parle ?", duration:"Combien de temps ?", episodes:"Regarder un épisode",
+      casts:[["animals","🍎 Fruits et légumes"],["animals2","🐰 Animaux"],["plants","🌿 Herbes et plantes"],["objects","✨ Objets vivants"]],
+      castKeys:{animals:"fruits",animals2:"animals",plants:"plants",objects:"objects"},
+      durations:[["1","1 minute"],["2","2 minutes"],["3","3 minutes"]],
+      eps:[["Cinéma 2050 fruits","animot-fruits-cinema2050-en.mp4"],["Animaux","animot-episode-1-en.mp4"],
+           ["Fruits","animot-fruits-episode-1-en.mp4"],["Plantes","animot-plantes-episode-1-en.mp4"],["Animaux FR","animot-episode-1.mp4"]],
+      clips:"✂ Clips meilleurs moments", clipsText:"Clipping intelligent : énergie de la voix + changements de scène trouvent les meilleurs moments. Vertical, sous-titré, carte de preuve. Un toucher, prêt pour tes réseaux.", ready:"Prêt pour tes réseaux", copy:"Copier", copied:"Copié !", download:"Télécharger l'épisode",
+      send:"Envoie cette demande à Muse : il fabrique le dessin animé, puis tu publies en un toucher. Rien ne part sans ton oui.",
+      wan:"Plan spectaculaire — Alibaba WAN 2.2",
+      wanText:"Un beau plan muet de 5 secondes, gratuit. Voix et bouche ajoutées par ANIMOT. Les espaces gratuits demandent un compte Hugging Face gratuit ; ton jeton ne part jamais vers eux.",
+      wanPrepare:"Préparer le plan", wanCopy:"Copier la demande", freeSpace:"Espace gratuit ",
+      imported:"Importé : ", importedEnd:". Envoie-le à Muse pour voix, bouche, sous-titres.",
+      loaded:"Ta vidéo est à l'écran.", queue:n=>"File sur ton téléphone : "+n+" plan(s)."}
+  };
+  let lang = localStorage.getItem("animot-lang") || "en";
+  let castKey = "fruits", minutes = "1";
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[<>&"]/g, "");
+  function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("visible");
+    clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("visible"),2600); }
+  function boutons(id, items, fn){
+    const zone=$(id); zone.innerHTML="";
+    items.forEach(([valeur,label],i)=>{
+      const b=document.createElement("button"); b.textContent=label;
+      if(i===0)b.classList.add("actif");
+      b.onclick=()=>{zone.querySelectorAll("button").forEach(x=>x.classList.remove("actif"));
+        b.classList.add("actif"); fn(valeur);};
+      zone.appendChild(b);
+    });
+  }
+  function appliquerLangue(){
+    const t=T[lang]; document.documentElement.lang=lang;
+    $("lang-en").classList.toggle("actif",lang==="en");
+    $("lang-fr").classList.toggle("actif",lang==="fr");
+    $("t-tagline").textContent=t.tagline;
+    $("consigne").textContent=t.consigne;
+    $("idee").placeholder=t.idea;
+    $("creer").textContent=t.create;
+    $("outils").textContent=$("tiroir").classList.contains("ouvert")?t.close:t.tools;
+    $("t-cast").textContent=t.cast; $("t-duration").textContent=t.duration;
+    $("t-episodes").textContent=t.episodes;
+    boutons("personnages",t.casts,v=>castKey=t.castKeys[v]); castKey="fruits";
+    boutons("durees",t.durations,v=>minutes=v); minutes="1";
+    boutons("episodes",t.eps,src=>{$("lecteur").src=src;});
+    $("t-clips").textContent=t.clips; $("t-clips-text").textContent=t.clipsText;
+    boutons("clips",[["animot-fruits-cinema2050-en-clip1.mp4","Clip 1 · 25s"],
+      ["animot-fruits-cinema2050-en-clip2.mp4","Clip 2 · 25s"],
+      ["animot-fruits-cinema2050-en-clip3.mp4","Clip 3 · 25s"]],
+      src=>{$("lecteur").src=src;$("lecteur").play().catch(()=>{});});
+    $("t-wan").textContent=t.wan; $("t-wan-text").textContent=t.wanText;
+    $("wan-preparer").textContent=t.wanPrepare; $("wan-copier").textContent=t.wanCopy;
+    $("t-import").textContent=t.imported.replace(": ","");
+    $("wan-espaces").innerHTML=AnimotWan.ESPACES_PUBLICS.map((u,i)=>
+      '<a href="'+u+'" target="_blank" rel="noopener">'+t.freeSpace+(i+1)+"</a>").join(" · ");
+  }
+  $("lang-en").onclick=()=>{lang="en";localStorage.setItem("animot-lang",lang);appliquerLangue();};
+  $("lang-fr").onclick=()=>{lang="fr";localStorage.setItem("animot-lang",lang);appliquerLangue();};
+  $("outils").onclick=()=>{
+    const ouvert=$("tiroir").classList.toggle("ouvert");
+    $("outils").setAttribute("aria-expanded",String(ouvert));
+    $("outils").textContent=ouvert?T[lang].close:T[lang].tools;
+  };
+  $("plus").onclick=()=>$("charger").click();
+  $("charger").onchange=e=>{
+    const f=e.target.files[0]; if(!f)return;
+    $("lecteur").src=URL.createObjectURL(f); toast(T[lang].loaded);
+  };
+  async function copier(texte){
+    try{ await navigator.clipboard.writeText(texte); toast(T[lang].copied); }
+    catch(e){ toast(texte.slice(0,80)); }
+  }
+  $("creer").onclick=()=>{
+    const t=T[lang], idee=$("idee").value.trim();
+    const p=AnimotSocial.pack(castKey, idee, minutes, lang);
+    const plateformes=[["YouTube",p.youtube],["TikTok",p.tiktok],["Instagram",p.instagram],["X",p.x]];
+    $("resultat").innerHTML =
+      '<div class="carte"><h3>'+t.ready+'</h3><pre>'+esc(p.request)+'</pre>'+
+      '<p class="petit">'+t.send+'</p>'+
+      '<button id="copie-demande">'+t.copy+'</button> '+
+      '<a class="lien-bouton" href="'+$("lecteur").getAttribute("src")+'" download>'+t.download+'</a></div>'+
+      plateformes.map(([nom,texte],i)=>
+        '<div class="carte"><h3>'+nom+'</h3><pre>'+esc(texte)+'</pre>'+
+        '<button class="secondaire" data-copie="'+i+'">'+t.copy+' '+nom+'</button></div>').join("")+
+      '<div class="carte"><h3>Clips</h3><pre>'+
+        p.clips.map(c=>c.name+" · "+c.seconds+"s · "+c.note).join("\n")+"</pre></div>";
+    $("copie-demande").onclick=()=>copier(p.request);
+    document.querySelectorAll("[data-copie]").forEach(b=>
+      b.onclick=()=>copier(plateformes[Number(b.dataset.copie)][1]));
+    if(!$("tiroir").classList.contains("ouvert")) $("outils").click();
+    $("resultat").scrollIntoView({behavior:"smooth",block:"start"});
+  };
+  const lireFile=()=>{try{return JSON.parse(localStorage.getItem("animot-wan-file")||"[]");}catch(e){return[];}};
+  $("wan-preparer").onclick=()=>{
+    const who=AnimotSocial.CAST[castKey][lang];
+    const d=AnimotWan.construireDemande(who,$("idee").value.trim()||"they plant a talking seed",
+      "spectacular opening shot, camera slowly pushing in");
+    $("wan-demande").value=AnimotWan.demandeCopiable(d);
+    const f=lireFile(); f.push(d);
+    localStorage.setItem("animot-wan-file",JSON.stringify(f.slice(-20)));
+    $("wan-file").textContent=T[lang].queue(f.length);
+  };
+  $("wan-copier").onclick=async()=>{
+    if(!$("wan-demande").value)$("wan-preparer").click();
+    copier($("wan-demande").value);
+  };
+  $("wan-import").onchange=e=>{
+    const f=e.target.files[0]; if(!f)return;
+    $("lecteur").src=URL.createObjectURL(f);
+    $("wan-apercu").innerHTML="<p class='petit'>"+T[lang].imported+esc(f.name)+T[lang].importedEnd+"</p>";
+  };
+  appliquerLangue();
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "source": "animot-fruits-cinema2050-en.mp4",
+  "duree_source_s": 64.5,
+  "statut": "brouillon préparé, non publié",
+  "clips": [
+    {
+      "fichier": "animot-fruits-cinema2050-en-clip1.mp4",
+      "debut_s": 2.5,
+      "fin_s": 27.5,
+      "score": 0.2828,
+      "voix_moyenne": 0.1434,
+      "changements_scene": 0,
+      "silence_part": 0.08,
+      "pourquoi": "voix présente et scènes vivantes, meilleur moment détecté",
+      "verdict": "INCONNU",
+      "raison_verdict": "borne en pleine voix possible, vérifier à l'oreille",
+      "sha256_16": "83065c80cfb09b49"
+    },
+    {
+      "fichier": "animot-fruits-cinema2050-en-clip2.mp4",
+      "debut_s": 17.5,
+      "fin_s": 42.5,
+      "score": 0.2679,
+      "voix_moyenne": 0.137,
+      "changements_scene": 0,
+      "silence_part": 0.12,
+      "pourquoi": "voix présente et scènes vivantes, meilleur moment détecté",
+      "verdict": "INCONNU",
+      "raison_verdict": "borne en pleine voix possible, vérifier à l'oreille",
+      "sha256_16": "15c13d181f71aef8"
+    },
+    {
+      "fichier": "animot-fruits-cinema2050-en-clip3.mp4",
+      "debut_s": 35.0,
+      "fin_s": 60.0,
+      "score": 0.3041,
+      "voix_moyenne": 0.1341,
+      "changements_scene": 2,
+      "silence_part": 0.08,
+      "pourquoi": "voix présente et scènes vivantes, meilleur moment détecté",
+      "verdict": "INCONNU",
+      "raison_verdict": "borne en pleine voix possible, vérifier à l'oreille",
+      "sha256_16": "1ff2c0d3b4a084ab"
+    }
+  ]
+}
