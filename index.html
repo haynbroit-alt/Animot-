@@ -65,7 +65,7 @@
 </header>
 
 <main>
-  <video id="lecteur" controls playsinline preload="metadata" src="animot-fruits-cinema2050-en.mp4"></video>
+  <video id="lecteur" controls playsinline preload="metadata" poster="icon.svg" src="animot-fruits-cinema2050-en.mp4"></video>
   <p id="consigne"></p>
 </main>
 
@@ -111,30 +111,30 @@
       casts:[["animals","🍎 Fruits & veggies"],["animals2","🐰 Animals"],["plants","🌿 Herbs & plants"],["objects","✨ Living objects"]],
       castKeys:{animals:"fruits",animals2:"animals",plants:"plants",objects:"objects"},
       durations:[["1","1 minute"],["2","2 minutes"],["3","3 minutes"]],
-      eps:[["Cinema 2050 fruits","animot-fruits-cinema2050-en.mp4"],["Animals","animot-episode-1-en.mp4"],
-           ["Fruits","animot-fruits-episode-1-en.mp4"],["Plants","animot-plantes-episode-1-en.mp4"],["Animaux FR","animot-episode-1.mp4"]],
+      eps:[["animot-fruits-cinema2050-en.mp4","Cinema 2050 fruits"],["animot-episode-1-en.mp4","Animals"],
+           ["animot-fruits-episode-1-en.mp4","Fruits"],["animot-plantes-episode-1-en.mp4","Plants"],["animot-episode-1.mp4","Animaux FR"]],
       clips:"✂ Best-moment clips", clipsText:"Smart clipping: voice energy + scene changes find the best moments. Vertical, subtitled, proof card. One touch, ready for your networks.", ready:"Ready for your networks", copy:"Copy", copied:"Copied!", download:"Download the episode",
       send:"Send this request to Muse: it makes the cartoon, then you publish with one touch. Nothing leaves without your yes.",
       wan:"Spectacular shot — Alibaba WAN 2.2",
       wanText:"One beautiful silent 5-second shot, free. Voices and mouths are added by ANIMOT. Free spaces need a free Hugging Face account; your token never goes to them.",
       wanPrepare:"Prepare the shot", wanCopy:"Copy the request", freeSpace:"Free space ",
       imported:"Imported: ", importedEnd:". Send it to Muse for voices, mouths, subtitles.",
-      loaded:"Your video is on screen.", queue:n=>"Queue on your phone: "+n+" shot(s)."},
+      loaded:"Your video is on screen.", missing:"This episode is not online yet: the heavy video files stay out of GitHub. Touch + to load your video, or Create and Muse makes it.", queue:n=>"Queue on your phone: "+n+" shot(s)."},
     fr:{tagline:"tout le monde parle", consigne:"Une idée en bas, touche Créer. Ton dessin animé et son pack réseaux arrivent prêts. Rien n'est publié sans ton oui.",
       idea:"Ton idée… ex : ils cherchent la lune", create:"Créer", tools:"Outils", close:"Fermer",
       cast:"Qui parle ?", duration:"Combien de temps ?", episodes:"Regarder un épisode",
       casts:[["animals","🍎 Fruits et légumes"],["animals2","🐰 Animaux"],["plants","🌿 Herbes et plantes"],["objects","✨ Objets vivants"]],
       castKeys:{animals:"fruits",animals2:"animals",plants:"plants",objects:"objects"},
       durations:[["1","1 minute"],["2","2 minutes"],["3","3 minutes"]],
-      eps:[["Cinéma 2050 fruits","animot-fruits-cinema2050-en.mp4"],["Animaux","animot-episode-1-en.mp4"],
-           ["Fruits","animot-fruits-episode-1-en.mp4"],["Plantes","animot-plantes-episode-1-en.mp4"],["Animaux FR","animot-episode-1.mp4"]],
+      eps:[["animot-fruits-cinema2050-en.mp4","Cinéma 2050 fruits"],["animot-episode-1-en.mp4","Animaux"],
+           ["animot-fruits-episode-1-en.mp4","Fruits"],["animot-plantes-episode-1-en.mp4","Plantes"],["animot-episode-1.mp4","Animaux FR"]],
       clips:"✂ Clips meilleurs moments", clipsText:"Clipping intelligent : énergie de la voix + changements de scène trouvent les meilleurs moments. Vertical, sous-titré, carte de preuve. Un toucher, prêt pour tes réseaux.", ready:"Prêt pour tes réseaux", copy:"Copier", copied:"Copié !", download:"Télécharger l'épisode",
       send:"Envoie cette demande à Muse : il fabrique le dessin animé, puis tu publies en un toucher. Rien ne part sans ton oui.",
       wan:"Plan spectaculaire — Alibaba WAN 2.2",
       wanText:"Un beau plan muet de 5 secondes, gratuit. Voix et bouche ajoutées par ANIMOT. Les espaces gratuits demandent un compte Hugging Face gratuit ; ton jeton ne part jamais vers eux.",
       wanPrepare:"Préparer le plan", wanCopy:"Copier la demande", freeSpace:"Espace gratuit ",
       imported:"Importé : ", importedEnd:". Envoie-le à Muse pour voix, bouche, sous-titres.",
-      loaded:"Ta vidéo est à l'écran.", queue:n=>"File sur ton téléphone : "+n+" plan(s)."}
+      loaded:"Ta vidéo est à l'écran.", missing:"Cet épisode n'est pas encore en ligne : les vidéos lourdes restent hors de GitHub. Touche + pour charger ta vidéo, ou Créer et Muse le fabrique.", queue:n=>"File sur ton téléphone : "+n+" plan(s)."}
   };
   let lang = localStorage.getItem("animot-lang") || "en";
   let castKey = "fruits", minutes = "1";
@@ -165,12 +165,12 @@
     $("t-episodes").textContent=t.episodes;
     boutons("personnages",t.casts,v=>castKey=t.castKeys[v]); castKey="fruits";
     boutons("durees",t.durations,v=>minutes=v); minutes="1";
-    boutons("episodes",t.eps,src=>{$("lecteur").src=src;});
+    boutons("episodes",t.eps,src=>chargerEpisode(src,false));
     $("t-clips").textContent=t.clips; $("t-clips-text").textContent=t.clipsText;
     boutons("clips",[["animot-fruits-cinema2050-en-clip1.mp4","Clip 1 · 25s"],
       ["animot-fruits-cinema2050-en-clip2.mp4","Clip 2 · 25s"],
       ["animot-fruits-cinema2050-en-clip3.mp4","Clip 3 · 25s"]],
-      src=>{$("lecteur").src=src;$("lecteur").play().catch(()=>{});});
+      src=>chargerEpisode(src,true));
     $("t-wan").textContent=t.wan; $("t-wan-text").textContent=t.wanText;
     $("wan-preparer").textContent=t.wanPrepare; $("wan-copier").textContent=t.wanCopy;
     $("t-import").textContent=t.imported.replace(": ","");
@@ -201,7 +201,7 @@
       '<div class="carte"><h3>'+t.ready+'</h3><pre>'+esc(p.request)+'</pre>'+
       '<p class="petit">'+t.send+'</p>'+
       '<button id="copie-demande">'+t.copy+'</button> '+
-      '<a class="lien-bouton" href="'+$("lecteur").getAttribute("src")+'" download>'+t.download+'</a></div>'+
+      ($("lecteur").readyState>0&&$("lecteur").currentSrc?'<a class="lien-bouton" href="'+$("lecteur").currentSrc+'" download>'+t.download+'</a>':'')+'</div>'+
       plateformes.map(([nom,texte],i)=>
         '<div class="carte"><h3>'+nom+'</h3><pre>'+esc(texte)+'</pre>'+
         '<button class="secondaire" data-copie="'+i+'">'+t.copy+' '+nom+'</button></div>').join("")+
@@ -232,7 +232,19 @@
     $("lecteur").src=URL.createObjectURL(f);
     $("wan-apercu").innerHTML="<p class='petit'>"+T[lang].imported+esc(f.name)+T[lang].importedEnd+"</p>";
   };
+  async function chargerEpisode(src,lire,silencieux){
+    try{
+      const r=await fetch(src,{method:"HEAD"});
+      if(!r.ok) throw new Error("absent");
+      $("lecteur").src=src;
+      if(lire) $("lecteur").play().catch(()=>{});
+    }catch(e){ if(!silencieux) toast(T[lang].missing); $("consigne").textContent=T[lang].missing; }
+  }
+  $("lecteur").addEventListener("error",()=>{
+    if($("lecteur").getAttribute("src")) $("consigne").textContent=T[lang].missing;
+  },true);
   appliquerLangue();
+  chargerEpisode("animot-fruits-cinema2050-en.mp4",false,true);
   if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
