@@ -1,5 +1,5 @@
 // ANIMOT offline shell — app opens without network, episodes stream when online.
-const CACHE = "animot-v4-assemblage-images";
+const CACHE = "animot-v5-simplicite";
 const SHELL = ["./", "index.html", "social.js", "buzz.js", "assemblage.js", "wan.js", "modeles.js", "manifest.webmanifest", "icon.svg"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

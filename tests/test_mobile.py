@@ -6,7 +6,7 @@ html = (Path(__file__).resolve().parent.parent / "index.html").read_text(encodin
 checks = [
     ("media query phone", "@media (max-width:520px)" in html),
     ("idea field full row on phone", ".saisie input{order:-1;flex:1 1 100%" in html),
-    ("tools/create grow on phone", "#outils,#creer{flex:1}" in html),
+    ("create bigger than tools on phone", "#outils{flex:1}#creer{flex:2}" in html),
     ("tagline hidden on phone, no squeeze", "header small{display:none}" in html),
     ("touch targets 52px kept", "min-height:52px" in html),
     ("viewport fit cover", "viewport-fit=cover" in html),
