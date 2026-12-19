@@ -1,0 +1,231 @@
+{
+  "projet": "ANIMOT assemblage d'images",
+  "langue": "en",
+  "duree_s": 60.0,
+  "format": "720x1280 vertical 9:16",
+  "methode": "images libres assemblées, zoom lent, transitions cinéma, voix Kokoro-82M Apache-2.0, musique originale en code",
+  "images": [
+    {
+      "titre": "Sunrise in meadow.jpg",
+      "auteur": "Dace Kiršpile from Valmiera, Latvia",
+      "licence": "CC BY 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Sunrise_in_meadow.jpg",
+      "phrase": "Good morning! The garden is waking up."
+    },
+    {
+      "titre": "Sunflower head 2026 G1.jpg",
+      "auteur": "George Chernilevsky",
+      "licence": "CC BY 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Sunflower_head_2026_G1.jpg",
+      "phrase": "Sunny the sunflower opens his big golden eyes."
+    },
+    {
+      "titre": "Lemon, Lemon tree, Florence, Italy.jpg",
+      "auteur": "Vyacheslav Argenberg",
+      "licence": "CC BY 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Lemon,_Lemon_tree,_Florence,_Italy.jpg",
+      "phrase": "Leo the lemon shines like a little sun."
+    },
+    {
+      "titre": "Pollinationn.jpg",
+      "auteur": "Louise Docker",
+      "licence": "CC BY 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Pollinationn.jpg",
+      "phrase": "The bee arrives. Breakfast is served!"
+    },
+    {
+      "titre": "Lavender field at La Seigneurie de l'Île d'Orléans 2.jpg",
+      "auteur": "Wilfredo Rodríguez (Wilfredor)",
+      "licence": "CC0",
+      "page": "https://commons.wikimedia.org/wiki/File:Lavender_field_at_La_Seigneurie_de_l%27%C3%8Ele_d%27Orl%C3%A9ans_2.jpg",
+      "phrase": "Mimi the mint breathes the lavender wind."
+    },
+    {
+      "titre": "Red Apple.jpg",
+      "auteur": "Abhijit Tembhekar from Mumbai, India",
+      "licence": "CC BY 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg",
+      "phrase": "Ruby dreams of becoming the reddest apple."
+    },
+    {
+      "titre": "Ambersweet oranges.jpg",
+      "auteur": "auteur Commons",
+      "licence": "Public domain",
+      "page": "https://commons.wikimedia.org/wiki/File:Ambersweet_oranges.jpg",
+      "phrase": "The oranges roll in, laughing together."
+    },
+    {
+      "titre": "Mint leaves raster.jpg",
+      "auteur": "Aviavlad",
+      "licence": "CC0",
+      "page": "https://commons.wikimedia.org/wiki/File:Mint_leaves_raster.jpg",
+      "phrase": "Fresh mint whispers: drink some water, friends."
+    },
+    {
+      "titre": "Book-of-herbs-24.jpg",
+      "auteur": "Johannes Hartlieb",
+      "licence": "Public domain",
+      "page": "https://commons.wikimedia.org/wiki/File:Book-of-herbs-24.jpg",
+      "phrase": "Every herb has a song. Listen closely."
+    },
+    {
+      "titre": "P1170085 Coenonympha glycerion.jpg",
+      "auteur": "Darius Baužys",
+      "licence": "CC BY 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:P1170085_Coenonympha_glycerion.jpg",
+      "phrase": "A butterfly writes a letter in the air."
+    },
+    {
+      "titre": "View of sunset over Eyjafjörður in Svalbarðsstrandarhreppur commune, Iceland, 20240715 2237 1028.jpg",
+      "auteur": "Jakub Hałun",
+      "licence": "CC BY 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:View_of_sunset_over_Eyjafj%C3%B6r%C3%B0ur_in_Svalbar%C3%B0sstrandarhreppur_commune,_Iceland,_20240715_2237_1028.jpg",
+      "phrase": "The day says thank you to the sky."
+    },
+    {
+      "titre": "Sunflower field in late afternoon sun with cloudy sky in Munich, Germany.jpg",
+      "auteur": "Pittigrilli",
+      "licence": "CC0",
+      "page": "https://commons.wikimedia.org/wiki/File:Sunflower_field_in_late_afternoon_sun_with_cloudy_sky_in_Munich,_Germany.jpg",
+      "phrase": "Tomorrow, the garden will sing again."
+    }
+  ],
+  "credits": [
+    "Sunrise in meadow.jpg · Dace Kiršpile from Valmiera, Latvia · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Sunrise_in_meadow.jpg",
+    "Sunflower head 2026 G1.jpg · George Chernilevsky · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Sunflower_head_2026_G1.jpg",
+    "Lemon, Lemon tree, Florence, Italy.jpg · Vyacheslav Argenberg · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Lemon,_Lemon_tree,_Florence,_Italy.jpg",
+    "Pollinationn.jpg · Louise Docker · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Pollinationn.jpg",
+    "Lavender field at La Seigneurie de l'Île d'Orléans 2.jpg · Wilfredo Rodríguez (Wilfredor) · CC0 · https://commons.wikimedia.org/wiki/File:Lavender_field_at_La_Seigneurie_de_l%27%C3%8Ele_d%27Orl%C3%A9ans_2.jpg",
+    "Red Apple.jpg · Abhijit Tembhekar from Mumbai, India · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Red_Apple.jpg",
+    "Ambersweet oranges.jpg · auteur Commons · Public domain · https://commons.wikimedia.org/wiki/File:Ambersweet_oranges.jpg",
+    "Mint leaves raster.jpg · Aviavlad · CC0 · https://commons.wikimedia.org/wiki/File:Mint_leaves_raster.jpg",
+    "Book-of-herbs-24.jpg · Johannes Hartlieb · Public domain · https://commons.wikimedia.org/wiki/File:Book-of-herbs-24.jpg",
+    "P1170085 Coenonympha glycerion.jpg · Darius Baužys · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:P1170085_Coenonympha_glycerion.jpg",
+    "View of sunset over Eyjafjörður in Svalbarðsstrandarhreppur commune, Iceland, 20240715 2237 1028.jpg · Jakub Hałun · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:View_of_sunset_over_Eyjafj%C3%B6r%C3%B0ur_in_Svalbar%C3%B0sstrandarhreppur_commune,_Iceland,_20240715_2237_1028.jpg",
+    "Sunflower field in late afternoon sun with cloudy sky in Munich, Germany.jpg · Pittigrilli · CC0 · https://commons.wikimedia.org/wiki/File:Sunflower_field_in_late_afternoon_sun_with_cloudy_sky_in_Munich,_Germany.jpg"
+  ],
+  "plan": [
+    {
+      "ordre": 1,
+      "titre": "Sunrise in meadow.jpg",
+      "debut_s": 0,
+      "secondes": 5,
+      "zoom": "avant",
+      "transition": "fade",
+      "licence": "CC BY 2.0",
+      "credit": "Sunrise in meadow.jpg · Dace Kiršpile from Valmiera, Latvia · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Sunrise_in_meadow.jpg"
+    },
+    {
+      "ordre": 2,
+      "titre": "Sunflower head 2026 G1.jpg",
+      "debut_s": 5,
+      "secondes": 5,
+      "zoom": "arriere",
+      "transition": "smoothleft",
+      "licence": "CC BY 4.0",
+      "credit": "Sunflower head 2026 G1.jpg · George Chernilevsky · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Sunflower_head_2026_G1.jpg"
+    },
+    {
+      "ordre": 3,
+      "titre": "Lemon, Lemon tree, Florence, Italy.jpg",
+      "debut_s": 10,
+      "secondes": 5,
+      "zoom": "avant",
+      "transition": "circleopen",
+      "licence": "CC BY 4.0",
+      "credit": "Lemon, Lemon tree, Florence, Italy.jpg · Vyacheslav Argenberg · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Lemon,_Lemon_tree,_Florence,_Italy.jpg"
+    },
+    {
+      "ordre": 4,
+      "titre": "Pollinationn.jpg",
+      "debut_s": 15,
+      "secondes": 5,
+      "zoom": "arriere",
+      "transition": "fadeblack",
+      "licence": "CC BY 2.0",
+      "credit": "Pollinationn.jpg · Louise Docker · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Pollinationn.jpg"
+    },
+    {
+      "ordre": 5,
+      "titre": "Lavender field at La Seigneurie de l'Île d'Orléans 2.jpg",
+      "debut_s": 20,
+      "secondes": 5,
+      "zoom": "avant",
+      "transition": "slideup",
+      "licence": "CC0",
+      "credit": "Lavender field at La Seigneurie de l'Île d'Orléans 2.jpg · Wilfredo Rodríguez (Wilfredor) · CC0 · https://commons.wikimedia.org/wiki/File:Lavender_field_at_La_Seigneurie_de_l%27%C3%8Ele_d%27Orl%C3%A9ans_2.jpg"
+    },
+    {
+      "ordre": 6,
+      "titre": "Red Apple.jpg",
+      "debut_s": 25,
+      "secondes": 5,
+      "zoom": "arriere",
+      "transition": "dissolve",
+      "licence": "CC BY 2.0",
+      "credit": "Red Apple.jpg · Abhijit Tembhekar from Mumbai, India · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Red_Apple.jpg"
+    },
+    {
+      "ordre": 7,
+      "titre": "Ambersweet oranges.jpg",
+      "debut_s": 30,
+      "secondes": 5,
+      "zoom": "avant",
+      "transition": "fade",
+      "licence": "Public domain",
+      "credit": "Ambersweet oranges.jpg · auteur Commons · Public domain · https://commons.wikimedia.org/wiki/File:Ambersweet_oranges.jpg"
+    },
+    {
+      "ordre": 8,
+      "titre": "Mint leaves raster.jpg",
+      "debut_s": 35,
+      "secondes": 5,
+      "zoom": "arriere",
+      "transition": "smoothleft",
+      "licence": "CC0",
+      "credit": "Mint leaves raster.jpg · Aviavlad · CC0 · https://commons.wikimedia.org/wiki/File:Mint_leaves_raster.jpg"
+    },
+    {
+      "ordre": 9,
+      "titre": "Book-of-herbs-24.jpg",
+      "debut_s": 40,
+      "secondes": 5,
+      "zoom": "avant",
+      "transition": "circleopen",
+      "licence": "Public domain",
+      "credit": "Book-of-herbs-24.jpg · Johannes Hartlieb · Public domain · https://commons.wikimedia.org/wiki/File:Book-of-herbs-24.jpg"
+    },
+    {
+      "ordre": 10,
+      "titre": "P1170085 Coenonympha glycerion.jpg",
+      "debut_s": 45,
+      "secondes": 5,
+      "zoom": "arriere",
+      "transition": "fadeblack",
+      "licence": "CC BY 3.0",
+      "credit": "P1170085 Coenonympha glycerion.jpg · Darius Baužys · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:P1170085_Coenonympha_glycerion.jpg"
+    },
+    {
+      "ordre": 11,
+      "titre": "View of sunset over Eyjafjörður in Svalbarðsstrandarhreppur commune, Iceland, 20240715 2237 1028.jpg",
+      "debut_s": 50,
+      "secondes": 5,
+      "zoom": "avant",
+      "transition": "slideup",
+      "licence": "CC BY 4.0",
+      "credit": "View of sunset over Eyjafjörður in Svalbarðsstrandarhreppur commune, Iceland, 20240715 2237 1028.jpg · Jakub Hałun · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:View_of_sunset_over_Eyjafj%C3%B6r%C3%B0ur_in_Svalbar%C3%B0sstrandarhreppur_commune,_Iceland,_20240715_2237_1028.jpg"
+    },
+    {
+      "ordre": 12,
+      "titre": "Sunflower field in late afternoon sun with cloudy sky in Munich, Germany.jpg",
+      "debut_s": 55,
+      "secondes": 5,
+      "zoom": "arriere",
+      "transition": "dissolve",
+      "licence": "CC0",
+      "credit": "Sunflower field in late afternoon sun with cloudy sky in Munich, Germany.jpg · Pittigrilli · CC0 · https://commons.wikimedia.org/wiki/File:Sunflower_field_in_late_afternoon_sun_with_cloudy_sky_in_Munich,_Germany.jpg"
+    }
+  ],
+  "statut": "brouillon préparé, non publié",
+  "sha256_16": "8fa20f4be8cec61d"
+}

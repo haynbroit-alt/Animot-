@@ -86,6 +86,19 @@
     <div class="choix" id="buzz-droits"></div>
     <div class="choix"><button id="buzz-analyser"></button></div>
     <div id="buzz-resultat" role="status"></div>
+    <h2 id="t-assemblage"></h2>
+    <p class="petit" id="t-assemblage-text"></p>
+    <p class="petit" id="assemblage-sources"></p>
+    <label class="petit" id="t-assemblage-choose"></label>
+    <input class="plein" id="assemblage-images" type="file" accept="image/*" multiple>
+    <p class="petit" id="assemblage-liste" role="status"></p>
+    <canvas id="assemblage-apercu" width="720" height="1280" style="width:min(240px,70vw);aspect-ratio:9/16;border-radius:20px;background:#000;display:none;margin:8px auto"></canvas>
+    <div class="choix">
+      <button id="assemblage-voir"></button>
+      <button id="assemblage-assembler"></button>
+    </div>
+    <p class="petit" id="assemblage-etat" role="status"></p>
+    <div id="assemblage-resultat" role="status"></div>
     <div id="resultat" role="status"></div>
     <h2 id="t-wan"></h2>
     <p class="petit" id="t-wan-text"></p>
@@ -112,6 +125,7 @@
 
 <script src="social.js"></script>
 <script src="buzz.js"></script>
+<script src="assemblage.js"></script>
 <script src="wan.js"></script>
 <script>
   const T = {
@@ -122,11 +136,16 @@
       castKeys:{animals:"fruits",animals2:"animals",plants:"plants",objects:"objects"},
       durations:[["1","1 minute"],["2","2 minutes"],["3","3 minutes"]],
       eps:[["animot-fruits-cinema2050-en.mp4","Cinema 2050 fruits"],["animot-episode-1-en.mp4","Animals"],
-           ["animot-fruits-episode-1-en.mp4","Fruits"],["animot-plantes-episode-1-en.mp4","Plants"],["animot-episode-1.mp4","Animaux FR"]],
+           ["animot-fruits-episode-1-en.mp4","Fruits"],["animot-plantes-episode-1-en.mp4","Plants"],["animot-episode-1.mp4","Animaux FR"],["animot-assemblage-images-en.mp4","🖼 Images assemblées"]],
       clips:"✂ Best-moment clips", clipsText:"Smart clipping: voice energy + scene changes find the best moments. Vertical, subtitled, proof card. One touch, ready for your networks.", ready:"Ready for your networks", copy:"Copy", copied:"Copied!", download:"Download the episode",
       buzz:"🔥 Buzz clipping 1-3 minutes", buzzText:"Pick a huge-audience video from the official doors below, paste its title, link and views, say whose it is. ANIMOT scores the buzz, checks the rights, and prepares your automatic 1-3 minute clip. Other people's videos are never republished without permission.",
       buzzTitle:"Video title", buzzUrl:"Video link", buzzViews:"Views (number you read there)", buzzGo:"Score + prepare my clip",
       buzzRights:[["mine","Mine"],["cc-by","Creative Commons"],["permission","Written permission"],["commentary","Someone else's"],["unknown","I don't know"]],
+      assemblage:"🖼 Picture assembly 1-3 minutes", assemblageText:"Instead of creating videos: assemble legally free images into one beautiful video. Slow cinema zoom, transitions, subtitles, original music, vertical. Your own images here, or free images from the official doors below — CC0, public domain, CC BY only, credits kept.",
+      assemblageChoose:"Choose your images (in order)", assemblageSee:"▶ Preview", assemblageGo:"Assemble my video",
+      assemblageNone:"Choose at least 2 images first.", assemblageChosen:n=>n+" image(s) chosen, in this order.",
+      assemblageRecording:"Assembling in real time… touch again to stop early.", assemblageDone:"Your assembled video is ready below.",
+      assemblagePlan:"Assembly plan", assemblageCredits:"Image credits",
       buzzScore:"Buzz score", buzzPlan:"Automatic clip plan", buzzCard:"Proof card",
       send:"Send this request to Muse: it makes the cartoon, then you publish with one touch. Nothing leaves without your yes.",
       wan:"Spectacular shot — Alibaba WAN 2.2",
@@ -141,11 +160,16 @@
       castKeys:{animals:"fruits",animals2:"animals",plants:"plants",objects:"objects"},
       durations:[["1","1 minute"],["2","2 minutes"],["3","3 minutes"]],
       eps:[["animot-fruits-cinema2050-en.mp4","Cinéma 2050 fruits"],["animot-episode-1-en.mp4","Animaux"],
-           ["animot-fruits-episode-1-en.mp4","Fruits"],["animot-plantes-episode-1-en.mp4","Plantes"],["animot-episode-1.mp4","Animaux FR"]],
+           ["animot-fruits-episode-1-en.mp4","Fruits"],["animot-plantes-episode-1-en.mp4","Plantes"],["animot-episode-1.mp4","Animaux FR"],["animot-assemblage-images-en.mp4","🖼 Images assemblées"]],
       clips:"✂ Clips meilleurs moments", clipsText:"Clipping intelligent : énergie de la voix + changements de scène trouvent les meilleurs moments. Vertical, sous-titré, carte de preuve. Un toucher, prêt pour tes réseaux.", ready:"Prêt pour tes réseaux", copy:"Copier", copied:"Copié !", download:"Télécharger l'épisode",
       buzz:"🔥 Clipping buzz 1 à 3 minutes", buzzText:"Choisis une vidéo à énorme audience par les portes officielles ci-dessous, colle son titre, son lien et ses vues, dis à qui elle est. ANIMOT note le buzz, vérifie les droits et prépare ton clip automatique de 1 à 3 minutes. Les vidéos des autres ne sont jamais republiées sans autorisation.",
       buzzTitle:"Titre de la vidéo", buzzUrl:"Lien de la vidéo", buzzViews:"Vues (le nombre que tu lis là-bas)", buzzGo:"Noter + préparer mon clip",
       buzzRights:[["mine","À moi"],["cc-by","Creative Commons"],["permission","Autorisation écrite"],["commentary","À quelqu'un d'autre"],["unknown","Je ne sais pas"]],
+      assemblage:"🖼 Assemblage d'images 1 à 3 minutes", assemblageText:"Au lieu de créer des vidéos : assembler des images légalement libres en une belle vidéo. Zoom lent cinéma, transitions, sous-titres, musique originale, vertical. Tes images ici, ou des images libres par les portes officielles ci-dessous — CC0, domaine public, CC BY seulement, crédits gardés.",
+      assemblageChoose:"Choisis tes images (dans l'ordre)", assemblageSee:"▶ Aperçu", assemblageGo:"Assembler ma vidéo",
+      assemblageNone:"Choisis d'abord au moins 2 images.", assemblageChosen:n=>n+" image(s) choisie(s), dans cet ordre.",
+      assemblageRecording:"Assemblage en temps réel… touche encore pour arrêter plus tôt.", assemblageDone:"Ta vidéo assemblée est prête ci-dessous.",
+      assemblagePlan:"Plan d'assemblage", assemblageCredits:"Crédits des images",
       buzzScore:"Score buzz", buzzPlan:"Plan du clip automatique", buzzCard:"Carte de preuve",
       send:"Envoie cette demande à Muse : il fabrique le dessin animé, puis tu publies en un toucher. Rien ne part sans ton oui.",
       wan:"Plan spectaculaire — Alibaba WAN 2.2",
@@ -196,6 +220,12 @@
     $("buzz-vues").placeholder=t.buzzViews; $("buzz-analyser").textContent=t.buzzGo;
     boutons("buzz-droits",t.buzzRights,v=>buzzRights=v); buzzRights="unknown";
     document.querySelectorAll("#buzz-droits button").forEach(b=>b.classList.remove("actif"));
+    $("t-assemblage").textContent=t.assemblage; $("t-assemblage-text").textContent=t.assemblageText;
+    $("assemblage-sources").innerHTML=AnimotAssemblage.SOURCES.map(s=>
+      '<a href="'+s.url+'" target="_blank" rel="noopener">'+esc(s.label[lang])+"</a>").join(" · ");
+    $("t-assemblage-choose").textContent=t.assemblageChoose;
+    $("assemblage-voir").textContent=t.assemblageSee;
+    $("assemblage-assembler").textContent=t.assemblageGo;
     $("t-wan").textContent=t.wan; $("t-wan-text").textContent=t.wanText;
     $("wan-preparer").textContent=t.wanPrepare; $("wan-copier").textContent=t.wanCopy;
     $("t-import").textContent=t.imported.replace(": ","");
@@ -255,6 +285,89 @@
       esc(JSON.stringify(a.carte,null,2))+"</pre></div>";
     $("buzz-copie").onclick=()=>copier(a.request);
     $("buzz-resultat").scrollIntoView({behavior:"smooth",block:"start"});
+  };
+  // Assemblage d'images : aperçu zoom lent cinéma + enregistrement réel.
+  let assemblageImgs=[], assemblageAnim=null, assemblageRec=null;
+  $("assemblage-images").onchange=async e=>{
+    assemblageImgs=[];
+    for(const f of e.target.files){
+      const img=new Image(); img.src=URL.createObjectURL(f);
+      await img.decode().catch(()=>{});
+      assemblageImgs.push({img,name:f.name});
+    }
+    $("assemblage-liste").textContent=assemblageImgs.length?
+      T[lang].assemblageChosen(assemblageImgs.length)+" "+assemblageImgs.map(x=>x.name).join(" · "):
+      T[lang].assemblageNone;
+    if(assemblageImgs.length) dessinerAssemblage(0);
+  };
+  function dessinerAssemblage(t){
+    const c=$("assemblage-apercu"), x=c.getContext("2d");
+    c.style.display="block";
+    const total=Number(minutes)*60, n=Math.max(1,assemblageImgs.length), par=total/n;
+    const i=Math.min(n-1,Math.floor(t/par)), local=(t-i*par)/par;
+    const {img}=assemblageImgs[i];
+    const zoom=(i%2===0?1+0.16*local:1.16-0.16*local);
+    const echelle=Math.max(720/img.width,1280/img.height)*zoom;
+    const w=img.width*echelle, h=img.height*echelle;
+    x.fillStyle="#000"; x.fillRect(0,0,720,1280);
+    x.drawImage(img,(720-w)/2,(1280-h)/2,w,h);
+    if(local>0.92 && i<n-1){ // fondu vers l'image suivante
+      const s=assemblageImgs[i+1].img, e2=Math.max(720/s.width,1280/s.height);
+      x.globalAlpha=(local-0.92)/0.08;
+      x.drawImage(s,(720-s.width*e2)/2,(1280-s.height*e2)/2,s.width*e2,s.height*e2);
+      x.globalAlpha=1;
+    }
+    const idee=$("idee").value.trim();
+    if(idee){ x.font="bold 44px system-ui"; x.textAlign="center";
+      x.lineWidth=8; x.strokeStyle="rgba(0,0,0,.85)"; x.fillStyle="#fff";
+      x.strokeText(idee.slice(0,42),360,1120,640); x.fillText(idee.slice(0,42),360,1120,640); }
+  }
+  function jouerAssemblage(debut){
+    const total=Number(minutes)*60;
+    const pas=now=>{ const t=(now-debut)/1000;
+      if(t>=total){ assemblageAnim=null; if(assemblageRec) assemblageRec.stop(); return; }
+      dessinerAssemblage(t); assemblageAnim=requestAnimationFrame(pas); };
+    assemblageAnim=requestAnimationFrame(pas);
+  }
+  $("assemblage-voir").onclick=()=>{
+    if(assemblageImgs.length<2){ toast(T[lang].assemblageNone); return; }
+    if(assemblageAnim) cancelAnimationFrame(assemblageAnim);
+    jouerAssemblage(performance.now());
+  };
+  $("assemblage-assembler").onclick=()=>{
+    const t=T[lang];
+    if(assemblageRec){ assemblageRec.stop(); return; }
+    if(assemblageImgs.length<2){ toast(t.assemblageNone); return; }
+    const images=assemblageImgs.map(x=>({title:x.name,license:"mine"}));
+    const a=AnimotAssemblage.analyser(images,minutes,lang,$("idee").value.trim());
+    $("assemblage-resultat").innerHTML=
+      '<div class="carte"><h3>'+t.assemblagePlan+" · "+minutes+" min</h3><pre>"+
+      a.plan.map(s=>s.ordre+". "+s.secondes+"s · zoom "+s.zoom+" · "+s.transition+" · "+esc(s.title)).join("\n")+
+      "</pre><p class='petit'>"+t.send+"</p><pre>"+esc(a.request)+"</pre></div>"+
+      '<div class="carte"><h3>YouTube</h3><pre>'+esc(a.pack.youtube)+"</pre></div>";
+    const c=$("assemblage-apercu");
+    const flux=c.captureStream(24);
+    try{ // musique originale douce, générée dans le téléphone
+      const ac=new (window.AudioContext||window.webkitAudioContext)();
+      const dest=ac.createMediaStreamDestination();
+      [261.63,329.63,392].forEach(f=>{ const o=ac.createOscillator(),g=ac.createGain();
+        o.frequency.value=f; g.gain.value=0.035; o.connect(g); g.connect(dest); o.start(); });
+      dest.stream.getAudioTracks().forEach(tr=>flux.addTrack(tr));
+    }catch(e){}
+    const morceaux=[];
+    assemblageRec=new MediaRecorder(flux,{mimeType:MediaRecorder.isTypeSupported("video/webm;codecs=vp9")?"video/webm;codecs=vp9":"video/webm"});
+    assemblageRec.ondataavailable=e=>{ if(e.data.size) morceaux.push(e.data); };
+    assemblageRec.onstop=()=>{
+      assemblageRec=null;
+      if(assemblageAnim) cancelAnimationFrame(assemblageAnim);
+      const url=URL.createObjectURL(new Blob(morceaux,{type:"video/webm"}));
+      $("lecteur").src=url;
+      $("assemblage-etat").innerHTML=t.assemblageDone+
+        ' <a href="'+url+'" download="animot-assemblage.webm">'+t.download+"</a>";
+    };
+    $("assemblage-etat").textContent=t.assemblageRecording;
+    assemblageRec.start(1000);
+    jouerAssemblage(performance.now());
   };
   const lireFile=()=>{try{return JSON.parse(localStorage.getItem("animot-wan-file")||"[]");}catch(e){return[];}};
   $("wan-preparer").onclick=()=>{

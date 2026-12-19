@@ -69,3 +69,15 @@ clips verticaux 25 s, carte de preuve JSON verdict PROUVÉ/INCONNU — distillé
 de Clip-preuve et des clippers open source MIT 2026, code réécrit.
 Détail : `docs/APP-RESEAUX-2026-12-19.md`. Tests : `tests/test_social.js`
 28, `tests/test_clips.py` 12, `tests/test_wan.js` 11, `tests/test_animot.py` 53.
+
+## Assemblage d'images (2026-12-19)
+Au lieu de créer des vidéos : assembler des images légalement libres en une
+belle vidéo 1 à 3 minutes. `assemblage.js` dans l'app (choix images, aperçu
+zoom cinéma, enregistrement réel dans le téléphone, musique originale),
+`assemblage.py` moteur complet (Wikimedia Commons, licence officielle lue
+et vérifiée par fichier : CC0 / domaine public / CC BY seulement, NC / ND /
+SA / inconnue refusées, crédits complets, voix Kokoro, sous-titres brûlés,
+transitions cinéma, carte de preuve JSON). Épisode preuve
+`animot-assemblage-images-en.mp4`. Détail :
+`docs/ASSEMBLAGE-IMAGES-2026-12-19.md`. Tests : `tests/test_assemblage.js`
+36, `tests/test_assemblage.py` 28.
