@@ -235,7 +235,7 @@
   async function chargerEpisode(src,lire,silencieux){
     try{
       const r=await fetch(src,{method:"HEAD"});
-      if(!r.ok) throw new Error("absent");
+      if(!r.ok || !(r.headers.get("content-type")||"").includes("video")) throw new Error("absent");
       $("lecteur").src=src;
       if(lire) $("lecteur").play().catch(()=>{});
     }catch(e){ if(!silencieux) toast(T[lang].missing); $("consigne").textContent=T[lang].missing; }
