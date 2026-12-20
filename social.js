@@ -1,4 +1,4 @@
-// ANIMOT social pack — prepared, never published without Lhassan's yes.
+// ANIMOT social pack — prepared, never published without NOVARYS's yes.
 // Distilled: Clip-preuve (vertical clips + proof card), Agent- (accessibility:
 // big burned subtitles, plain words), Toon-o-Matic (series rhythm, styles),
 // Hive studio (one production line). No code copied from those repos.

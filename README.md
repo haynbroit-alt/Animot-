@@ -1,6 +1,6 @@
 # ANIMOT — everything talks
 
-Lhassan's project: 1–3 minute cartoons where **animals, fruits & vegetables,
+NOVARYS's project: 1–3 minute cartoons where **animals, fruits & vegetables,
 herbs & plants** talk. **English first**, international audience, French
 available. Ultra simple for beginners, zero spend, no human face.
 Working method like PRISME, and better: research first, licences checked,
@@ -63,7 +63,7 @@ Forme PRISME, projet séparé, PRISME non touché : barre haut légère, centre
 strictement libre, barre bas « + idée Outils Créer », tiroir Outils (qui
 parle, durée, épisodes, clips, WAN 2.2). Un geste Créer → pack réseaux
 YouTube/TikTok/Instagram/X prêt à copier (`social.js`), rien publié sans le
-oui de Lhassan. PWA installable (`manifest.webmanifest`, `sw.js`, `icon.svg`).
+oui de NOVARYS. PWA installable (`manifest.webmanifest`, `sw.js`, `icon.svg`).
 Clipping intelligent `clips.py` : meilleurs moments (énergie voix + scènes),
 clips verticaux 25 s, carte de preuve JSON verdict PROUVÉ/INCONNU — distillé
 de Clip-preuve et des clippers open source MIT 2026, code réécrit.

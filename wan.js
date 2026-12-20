@@ -48,7 +48,7 @@
 
   // Espaces ZeroGPU gratuits sondés le 2026-12-19 : en marche, mais ils
   // refusent sans compte Hugging Face (403 prouvé dans PRISME). On n'y
-  // envoie JAMAIS le jeton de Lhassan : demande copiable à coller à la main.
+  // envoie JAMAIS le jeton de NOVARYS : demande copiable à coller à la main.
   var ESPACES_PUBLICS = [
     "https://huggingface.co/spaces/Xaled/wan2-2-ti2v-5b",
     "https://huggingface.co/spaces/vg044/wan-reels",
@@ -90,7 +90,7 @@
     ].join("\n");
   }
 
-  // Le jeton ne part QUE vers l'espace personnel de Lhassan (*.hf.space),
+  // Le jeton ne part QUE vers l'espace personnel de NOVARYS (*.hf.space),
   // jamais vers un espace public d'un autre.
   function espacePersonnelValide(url) {
     try {
