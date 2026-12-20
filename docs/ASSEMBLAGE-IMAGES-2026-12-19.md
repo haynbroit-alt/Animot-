@@ -1,6 +1,6 @@
 # ANIMOT assemblage d'images — 2026-12-19
 
-Demande de Lhassan : « Au lieu de creer des vidéos faire des assemblages des
+Demande de NOVARYS : « Au lieu de creer des vidéos faire des assemblages des
 images pour en faire une belle vidéo », légalement.
 
 ## Ce qui est fait
@@ -35,4 +35,4 @@ regardées : belles, nettes, sous-titres lisibles.
   en fichier local ; en ligne, l'app le dit et propose de charger une vidéo.
 - Dans le téléphone, la voix n'est pas enregistrée (sous-titres + musique) ;
   la voix complète vient du moteur `assemblage.py` avec Muse.
-- Rien publié sans le oui de Lhassan. Zéro dépense.
+- Rien publié sans le oui de NOVARYS. Zéro dépense.

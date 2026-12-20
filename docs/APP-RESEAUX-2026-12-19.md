@@ -1,7 +1,7 @@
 # ANIMOT app réseaux sociaux — décorticage et distillation (2026-12-19)
 
 PRISME non touché, projets séparés. Rien supprimé : suppression des autres
-dépôts seulement sur le mot explicite de Lhassan, dépôt par dépôt.
+dépôts seulement sur le mot explicite de NOVARYS, dépôt par dépôt.
 
 ## Ses dépôts décortiqués (lecture seule)
 - **Clip-preuve** : vidéo longue → 1 clip vertical 20–90 s + carte de preuve
@@ -46,7 +46,7 @@ tiroir feuille courte : qui parle (animaux, fruits/légumes, herbes/plantes,
 objets vivants), durée 1/2/3 min, épisodes, clips meilleurs moments, WAN 2.2.
 Un geste Créer → demande prête + pack réseaux YouTube/TikTok/Instagram/X
 (titre, description, hashtags, accroche, boutons Copier) + plan clips.
-Rien n'est publié sans le oui de Lhassan. PWA installable, hors ligne
+Rien n'est publié sans le oui de NOVARYS. PWA installable, hors ligne
 (coquille), anglais d'abord.
 
 ## Clipping intelligent prouvé

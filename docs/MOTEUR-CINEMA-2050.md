@@ -7,12 +7,12 @@ ANIMOT assemble le meilleur de chacun, avec le moteur local garanti en socle.
 
 | Modèle | Force réelle | Licence | Blocage exact | Rôle ANIMOT |
 |---|---|---|---|---|
-| LTX-2.5 (Lightricks) | Vidéo + audio synchronisés, jusqu'à 4K, multi-plans, keyframes | Code Apache-2.0, poids LTX-2.x Community : gratuit sous 10 M$ de revenus annuels, payant au-dessus | Poids gated (compte gratuit + acceptation), GPU fort (24-32 Go), démo gratuite officielle avec compte | Plans spectaculaires + ambiance sonore, quand le compte gratuit de Lhassan est prêt |
+| LTX-2.5 (Lightricks) | Vidéo + audio synchronisés, jusqu'à 4K, multi-plans, keyframes | Code Apache-2.0, poids LTX-2.x Community : gratuit sous 10 M$ de revenus annuels, payant au-dessus | Poids gated (compte gratuit + acceptation), GPU fort (24-32 Go), démo gratuite officielle avec compte | Plans spectaculaires + ambiance sonore, quand le compte gratuit de NOVARYS est prêt |
 | WAN 2.2 A14B / TI2V-5B (Alibaba) | Meilleur tout-terrain ouvert, image→vidéo fidèle au personnage, 720p 24 i/s | Apache-2.0, la plus propre | 24 Go GPU (5B officiel) ou espaces ZeroGPU gratuits avec compte, muet | Plans personnage constant, licence commerciale sans plafond |
 | LongCat-Video (Meituan) | Une minute 720p 30 i/s | MIT | GPU haut de gamme | Plans longs continus, plus tard |
 | FramePack | Longue durée anti-dérive, 6 Go GPU annoncés | Apache-2.0 | Qualité sous WAN/LTX | Rallonger un plan sans perdre le personnage |
 | SkyReels V2 | Durée illimitée par chaînage, début+fin | Licence Skywork communautaire, à relire | Qualité 540/720p, licence non standard | Secours durée, seulement après relecture licence |
-| HunyuanVideo 1.5 | Mouvement cinéma, 14 Go avec offload, 1080p par upscale | Tencent Community : **ne s'applique pas dans l'Union européenne** | **Interdit pour Lhassan en France** | Écarté |
+| HunyuanVideo 1.5 | Mouvement cinéma, 14 Go avec offload, 1080p par upscale | Tencent Community : **ne s'applique pas dans l'Union européenne** | **Interdit pour NOVARYS en France** | Écarté |
 | MiniMax H3 | Audio stéréo, 2K | Communauté : exclut UE, UK, US, Corée du Sud | **Interdit en France** | Écarté |
 | CogVideoX / Mochi | Anciens, dépassés en qualité | 2B Apache / 5B licence propre ; Mochi Apache-2.0, ~60 Go | Qualité ou GPU | Écartés |
 

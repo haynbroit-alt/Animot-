@@ -32,7 +32,7 @@ poursuite, décor qui s'ouvre). Jamais le moteur du dialogue :
 Aucune fausse génération : tant qu'aucune vidéo n'est importée, aucun
 plan WAN n'est présenté comme fait.
 
-## Geste exact de Lhassan (seul blocage)
+## Geste exact de NOVARYS (seul blocage)
 1. Compte gratuit sur huggingface.co (par Google, comme d'habitude).
 2. Ouvrir un des 4 espaces depuis ANIMOT, coller la demande copiée,
    lancer, télécharger la vidéo.

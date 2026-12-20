@@ -1,6 +1,6 @@
 # ANIMOT simplicité radicale — 2026-12-19
 
-Lhassan : trop d'informations, trop de choses inutiles, ça prend plus de
+NOVARYS : trop d'informations, trop de choses inutiles, ça prend plus de
 place qu'autre chose, on a du mal à comprendre et utiliser l'application.
 
 ## Surface, au repos
