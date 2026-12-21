@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#232c63"/>
+      <stop offset="55%" stop-color="#111636"/>
+      <stop offset="100%" stop-color="#070918"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe29a"/>
+      <stop offset="50%" stop-color="#ffc766"/>
+      <stop offset="100%" stop-color="#e5922b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffc766" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffc766" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <circle cx="256" cy="240" r="190" fill="url(#glow)"/>
+  <rect x="38" y="38" width="436" height="436" rx="92" fill="none" stroke="url(#gold)" stroke-opacity="0.28" stroke-width="4"/>
+  <!-- Cinema speech bubble + expressive spark -->
+  <path d="M126 176 C126 124 176 92 256 92 C336 92 386 124 386 176 L386 278 C386 330 336 362 256 362 L212 362 L152 414 L164 358 C138 342 126 314 126 278 Z" fill="url(#gold)"/>
+  <!-- Expressive eyes + smiling studio mouth -->
+  <circle cx="212" cy="206" r="24" fill="#10142e"/>
+  <circle cx="300" cy="206" r="24" fill="#10142e"/>
+  <circle cx="204" cy="198" r="8" fill="#ffffff"/>
+  <circle cx="292" cy="198" r="8" fill="#ffffff"/>
+  <path d="M210 266 Q256 312 302 266" fill="none" stroke="#10142e" stroke-width="18" stroke-linecap="round"/>
+  <!-- Soundwave arcs -->
+  <path d="M408 188 Q438 227 408 266" fill="none" stroke="#ffe29a" stroke-width="10" stroke-linecap="round" opacity="0.85"/>
+  <path d="M432 162 Q474 227 432 292" fill="none" stroke="#ffc766" stroke-width="8" stroke-linecap="round" opacity="0.5"/>
+</svg>

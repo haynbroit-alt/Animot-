@@ -3,57 +3,155 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#10142e">
-<title>ANIMOT</title>
+<meta name="theme-color" content="#0b0f26">
+<title>ANIMOT Studio</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-  *{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
-  body{background:#0b0e22;color:#fff;min-height:100dvh;display:flex;flex-direction:column;overflow-x:hidden}
-  header{display:flex;align-items:center;gap:8px;padding:10px 16px}
-  .logo{font-weight:900;letter-spacing:3px;font-size:19px}.logo span{color:#ffc766}
-  header small{color:#aab3dd;font-size:13px}
+  :root{
+    --bg:#070918;
+    --surface:#111632;
+    --surface-2:#192045;
+    --border:rgba(148,163,235,0.22);
+    --gold:#ffc766;
+    --gold-2:#ffe2a0;
+    --text:#f5f7ff;
+    --muted:#a6b0da;
+  }
+  *{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+  body{
+    background:
+      radial-gradient(900px 540px at 50% 18%, rgba(74,92,196,0.26), transparent 68%),
+      radial-gradient(620px 420px at 80% 78%, rgba(255,199,102,0.11), transparent 72%),
+      var(--bg);
+    color:var(--text);
+    min-height:100dvh;
+    display:flex;
+    flex-direction:column;
+    overflow-x:hidden;
+  }
+  header{display:flex;align-items:center;gap:10px;padding:12px 18px}
+  .logo{font-weight:900;letter-spacing:3.2px;font-size:20px;display:flex;align-items:center}
+  .logo img{width:28px;height:28px;border-radius:8px;margin-right:9px;box-shadow:0 4px 14px rgba(255,199,102,0.28)}
+  .logo span{color:var(--gold)}
+  header small{color:var(--muted);font-size:13px;letter-spacing:.3px}
   .langues{margin-left:auto;display:flex;gap:6px}
-  button{cursor:pointer}
-  .langues button{background:#1d2347;color:#fff;border:2px solid #39406e;border-radius:999px;padding:6px 13px;font-weight:800;min-height:40px}
-  .langues button.actif{border-color:#ffc766;background:#2a2f57}
-  /* Centre strictly empty: only the cartoon and one short line. */
-  main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:4px 16px}
+  button{cursor:pointer;transition:transform .12s ease,border-color .15s ease,background .15s ease,box-shadow .15s ease}
+  button:active{transform:scale(.97)}
+  .langues button{background:rgba(25,32,69,.78);color:#fff;border:1.5px solid var(--border);border-radius:999px;padding:6px 13px;font-weight:800;min-height:40px}
+  .langues button.actif{border-color:var(--gold);background:rgba(255,199,102,0.16);color:var(--gold-2)}
+
+  /* Centre strictly clean: live Cinema 2050 studio stage + one short line. */
+  main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:4px 16px 8px}
+  .stage-wrap{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:28px;
+    padding:3px;
+    background:linear-gradient(150deg,rgba(255,214,138,.45),rgba(98,125,255,.22),rgba(255,199,102,.15));
+    box-shadow:0 28px 72px rgba(0,0,0,.65),0 0 48px rgba(255,199,102,.12);
+  }
+  #studio-canvas{
+    display:block;
+    width:min(286px,68vw);
+    max-height:57dvh;
+    aspect-ratio:9/16;
+    border-radius:25px;
+    background:#090d22;
+  }
   video{width:min(230px,64vw);max-height:46dvh;aspect-ratio:9/16;border-radius:24px;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.55)}
-  #consigne{color:#cdd4f5;font-size:16px;font-weight:700;text-align:center;max-width:420px}
-  .barre{position:sticky;bottom:0;background:rgba(11,14,34,.94);backdrop-filter:blur(10px);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
-  .saisie{display:flex;gap:8px;align-items:center;background:#171c3d;border:2px solid #39406e;border-radius:999px;padding:6px}
-  .saisie input{flex:1;min-width:0;background:transparent;border:0;color:#fff;font-size:16px;padding:12px 10px;outline:none}
-  .rond{flex:0 0 auto;border:0;border-radius:999px;min-height:52px;padding:0 20px;font-size:16px;font-weight:900}
-  #creer{background:#ffc766;color:#14100a}
-  #outils{background:#1d2347;color:#fff;border:2px solid #39406e}
+  video[hidden]{display:none}
+  .stage-hud{
+    position:absolute;
+    right:10px;
+    top:50%;
+    transform:translateY(-50%);
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    z-index:2;
+  }
+  .hud-btn{
+    width:44px;
+    height:44px;
+    border-radius:999px;
+    border:1px solid rgba(255,255,255,.22);
+    background:rgba(10,13,30,.68);
+    backdrop-filter:blur(10px);
+    color:#fff;
+    font-size:17px;
+    display:grid;
+    place-items:center;
+    box-shadow:0 8px 20px rgba(0,0,0,.4);
+  }
+  .hud-btn.actif,.hud-btn:hover{border-color:var(--gold);background:rgba(255,199,102,.22)}
+  #consigne{color:#d5dcf8;font-size:15px;font-weight:700;text-align:center;max-width:420px;letter-spacing:.2px}
+
+  .barre{
+    position:sticky;
+    bottom:0;
+    background:rgba(8,10,24,.92);
+    backdrop-filter:blur(16px);
+    border-top:1px solid rgba(255,255,255,.07);
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  }
+  .saisie{
+    display:flex;
+    gap:8px;
+    align-items:center;
+    background:rgba(23,28,61,.92);
+    border:1.5px solid var(--border);
+    border-radius:999px;
+    padding:6px;
+    max-width:740px;
+    margin:0 auto;
+    box-shadow:0 12px 32px rgba(0,0,0,.35);
+  }
+  .saisie:focus-within{border-color:rgba(255,199,102,.65)}
+  .saisie input{flex:1;min-width:0;background:transparent;border:0;color:#fff;font-size:16px;padding:12px 12px;outline:none}
+  .saisie input::placeholder{color:#919cc8}
+  .rond{flex:0 0 auto;border:0;border-radius:999px;min-height:52px;padding:0 22px;font-size:16px;font-weight:900}
+  #creer{background:linear-gradient(135deg,#ffe19c,#ffc766 55%,#eba138);color:#14100a;box-shadow:0 6px 20px rgba(255,199,102,.32)}
+  #outils{background:var(--surface-2);color:#fff;border:1.5px solid var(--border)}
+
   /* Tools = a short menu. One panel at a time, never everything stacked. */
-  .tiroir{display:none;max-height:48dvh;overflow:auto;padding:2px 2px 10px}
+  .tiroir{display:none;max-height:48dvh;overflow:auto;padding:2px 2px 10px;max-width:740px;margin:0 auto}
   .tiroir.ouvert{display:block}
   .panneau{display:none}
   .panneau.visible{display:block}
-  .menu button,.retour{display:block;width:100%;text-align:left;background:#1d2347;color:#fff;
-    border:2px solid #39406e;border-radius:18px;padding:16px 18px;font-size:17px;font-weight:800;
+  .menu button,.retour{display:block;width:100%;text-align:left;background:var(--surface-2);color:#fff;
+    border:1.5px solid var(--border);border-radius:18px;padding:16px 18px;font-size:16px;font-weight:800;
     min-height:56px;margin-top:8px}
-  .retour{width:auto;background:transparent;border:0;color:#ffc766;padding:8px 4px;min-height:44px;font-size:16px}
-  .tiroir h2{font-size:15px;color:#ffc766;margin:12px 4px 8px}
+  .menu button:hover{border-color:rgba(255,199,102,.6)}
+  .retour{width:auto;background:transparent;border:0;color:var(--gold);padding:8px 4px;min-height:44px;font-size:16px}
+  .tiroir h2{font-size:14px;text-transform:uppercase;letter-spacing:1px;color:var(--gold);margin:14px 4px 8px}
   .choix{display:flex;gap:8px;flex-wrap:wrap}
-  .choix button{background:#1d2347;color:#fff;border:2px solid #39406e;border-radius:999px;padding:12px 16px;font-size:15px;font-weight:700;min-height:52px}
-  .choix button.actif{border-color:#ffc766;background:#2a2f57}
-  .carte{background:#171c3d;border:1px solid #39406e;border-radius:18px;padding:14px;margin-top:10px;line-height:1.5}
-  .carte h3{color:#ffc766;font-size:16px;margin-bottom:6px}
+  .choix button{background:var(--surface-2);color:#fff;border:1.5px solid var(--border);border-radius:999px;padding:11px 16px;font-size:14px;font-weight:700;min-height:52px}
+  .choix button.actif{border-color:var(--gold);background:rgba(255,199,102,.18);color:var(--gold-2)}
+  .carte{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:14px;margin-top:10px;line-height:1.5}
+  .carte h3{color:var(--gold);font-size:16px;margin-bottom:6px}
   .carte pre{white-space:pre-wrap;font-family:inherit;font-size:14px;color:#e6eaff}
-  .carte button,.lien-bouton{background:#ffc766;color:#14100a;border:0;border-radius:999px;padding:12px 18px;font-size:15px;font-weight:900;min-height:52px;margin-top:10px;display:inline-block;text-decoration:none}
-  .carte button.secondaire{background:#1d2347;color:#fff;border:2px solid #39406e}
-  .petit{color:#aab3dd;font-size:13px;line-height:1.5;margin:6px 4px}
-  textarea,input.plein{width:100%;background:#10142e;border:2px solid #39406e;color:#fff;border-radius:14px;padding:12px;font-size:16px;margin:6px 0}
-  a{color:#ffc766;font-weight:700}
-  #toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#ffc766;color:#14100a;font-weight:800;
-    border-radius:999px;padding:12px 20px;opacity:0;pointer-events:none;transition:opacity .25s;max-width:92vw;text-align:center;z-index:9}
+  .carte button,.lien-bouton{background:linear-gradient(135deg,#ffe19c,#ffc766);color:#14100a;border:0;border-radius:999px;padding:12px 18px;font-size:15px;font-weight:900;min-height:52px;margin-top:10px;margin-right:8px;display:inline-block;text-decoration:none}
+  .carte button.secondaire{background:var(--surface-2);color:#fff;border:1.5px solid var(--border)}
+  .petit{color:var(--muted);font-size:13px;line-height:1.5;margin:6px 4px}
+  .badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(255,199,102,.16);color:var(--gold-2);border:1px solid rgba(255,199,102,.35);margin:4px 0 8px}
+  details.reglages{margin-top:12px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:10px 14px}
+  details.reglages summary{cursor:pointer;font-weight:800;color:var(--gold-2);font-size:14px;padding:4px 0}
+  .range-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0;font-size:13px;color:var(--muted)}
+  .range-row input[type="range"]{flex:1;accent-color:var(--gold)}
+  textarea,input.plein{width:100%;background:#0c1028;border:1.5px solid var(--border);color:#fff;border-radius:14px;padding:12px;font-size:15px;margin:6px 0}
+  a{color:var(--gold);font-weight:700}
+  #toast{position:fixed;top:62px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#ffe29d,#ffc766);color:#14100a;font-weight:800;
+    border-radius:999px;padding:12px 20px;opacity:0;pointer-events:none;transition:opacity .25s;max-width:92vw;text-align:center;z-index:9;box-shadow:0 12px 32px rgba(0,0,0,.45)}
   #toast.visible{opacity:1}
+
   /* Phone first: the idea field gets its own full row, buttons stay big below it. */
   @media (max-width:520px){
     header{padding:8px 12px}
     header small{display:none}
+    #studio-canvas{width:min(266px,72vw);max-height:54dvh}
     .saisie{flex-wrap:wrap;border-radius:24px}
     .saisie input{order:-1;flex:1 1 100%;padding:12px 12px 4px}
     #outils{flex:1}#creer{flex:2}
@@ -62,14 +160,25 @@
 </head>
 <body>
 <header>
-  <div class="logo">ANI<span>MOT</span></div><small id="t-tagline"></small>
+  <div class="logo"><img src="icon.svg" alt="" width="28" height="28">ANI<span>MOT</span></div>
+  <small id="t-tagline"></small>
   <div class="langues" role="group" aria-label="Language">
     <button id="lang-en" class="actif">EN</button><button id="lang-fr">FR</button>
   </div>
 </header>
 
 <main>
-  <video id="lecteur" controls playsinline preload="metadata" poster="icon.svg" src="animot-fruits-cinema2050-en.mp4"></video>
+  <div class="stage-wrap" id="stage-wrap">
+    <canvas id="studio-canvas" width="720" height="1280" aria-label="ANIMOT Studio stage"></canvas>
+    <video id="lecteur" controls playsinline preload="metadata" hidden></video>
+    <div class="stage-hud" aria-label="Studio controls">
+      <button class="hud-btn" id="hud-play" aria-label="Play or pause">▶</button>
+      <button class="hud-btn" id="hud-sound" aria-label="Mute or unmute">🔊</button>
+      <button class="hud-btn" id="hud-preset" aria-label="Change visual style">✨</button>
+      <button class="hud-btn" id="hud-png" aria-label="Download PNG HD">📸</button>
+      <button class="hud-btn" id="hud-rec" aria-label="Record video HD">🎬</button>
+    </div>
+  </div>
   <p id="consigne"></p>
 </main>
 
@@ -86,12 +195,36 @@
     <div class="panneau" id="p-qui">
       <button class="retour" data-panel="p-menu"></button>
       <h2 id="t-cast"></h2><div class="choix" id="personnages"></div>
+      <h2 id="t-style"></h2><div class="choix" id="styles"></div>
+      <h2 id="t-voice"></h2>
+      <div class="badge" id="voice-status"></div>
+      <div class="choix" id="voix-liste"></div>
+      <details class="reglages">
+        <summary id="t-voice-settings"></summary>
+        <div class="range-row"><span id="t-stability"></span><input id="sl-stability" type="range" min="0" max="1" step="0.05" value="0.45"></div>
+        <div class="range-row"><span id="t-expressivity"></span><input id="sl-expressivity" type="range" min="0" max="1" step="0.05" value="0.42"></div>
+        <div class="range-row"><span id="t-ambience"></span><input id="sl-ambience" type="range" min="0" max="1" step="0.05" value="0.28"></div>
+        <p class="petit" id="t-el-note"></p>
+        <input class="plein" id="el-key" type="password" autocomplete="off" aria-label="Optional local ElevenLabs key">
+        <div class="choix">
+          <button id="el-save"></button>
+          <button id="el-clear"></button>
+        </div>
+      </details>
       <h2 id="t-duration"></h2><div class="choix" id="durees"></div>
     </div>
 
     <div class="panneau" id="p-videos">
       <button class="retour" data-panel="p-menu"></button>
-      <div class="choix"><button id="charger-bouton"></button></div>
+      <div class="choix">
+        <button id="charger-bouton"></button>
+        <button id="retour-studio"></button>
+      </div>
+      <h2 id="t-export"></h2>
+      <div class="choix">
+        <button id="export-video-btn"></button>
+        <button id="export-png-btn"></button>
+      </div>
       <h2 id="t-episodes"></h2><div class="choix" id="episodes"></div>
       <h2 id="t-clips"></h2><div class="choix" id="clips"></div>
     </div>
@@ -100,15 +233,14 @@
       <button class="retour" data-panel="p-menu"></button>
       <p class="petit" id="t-assemblage-text"></p>
       <p class="petit" id="assemblage-sources"></p>
-      <input class="plein" id="assemblage-images" type="file" accept="image/*" multiple aria-label="Images">
-      <p class="petit" id="assemblage-liste" role="status"></p>
-      <canvas id="assemblage-apercu" width="720" height="1280" style="width:min(200px,60vw);aspect-ratio:9/16;border-radius:20px;background:#000;display:none;margin:8px auto"></canvas>
+      <input class="plein" id="assemblage-images" type="file" accept="image/*" multiple aria-label="Choose pictures">
       <div class="choix">
-        <button id="assemblage-voir"></button>
-        <button id="assemblage-assembler"></button>
+        <button id="assemblage-apercu"></button>
+        <button id="assemblage-creer"></button>
+        <button id="assemblage-effacer"></button>
       </div>
       <p class="petit" id="assemblage-etat" role="status"></p>
-      <div id="assemblage-resultat" role="status"></div>
+      <div id="assemblage-resultat"></div>
     </div>
 
     <div class="panneau menu" id="p-plus">
@@ -158,297 +290,484 @@
 </div>
 <div id="toast" role="status"></div>
 
+<script src="voice-engine.js"></script>
+<script src="studio-engine.js"></script>
 <script src="social.js"></script>
 <script src="buzz.js"></script>
 <script src="assemblage.js"></script>
 <script src="wan.js"></script>
 <script>
+(function(){
+  "use strict";
   const T = {
-    en:{tagline:"everything talks", consigne:"Write your idea. Touch Create.",
-      idea:"Your idea… e.g. they look for the moon", create:"Create", tools:"Tools", close:"Close", back:"← Back",
-      menuQui:"🍎 Who talks?", menuVideos:"🎬 My videos", menuImages:"🖼 Pictures → video", menuPlus:"••• More",
-      menuBuzz:"🔥 Buzz clip", menuWan:"🎥 Cinema shot (WAN 2.2)", loadMine:"📂 Load my video",
-      cast:"Who talks?", duration:"How long?", episodes:"Episodes", clips:"Best-moment clips",
+    en:{
+      tagline:"studio · everything talks",
+      consigne:"Write your idea. Touch Create.",
+      idea:"Your idea… e.g. they look for the moon",
+      create:"Create", tools:"Tools", close:"Close", back:"← Back",
+      menuQui:"✨ Cast, style & voice", menuVideos:"🎬 Export & videos", menuImages:"🖼 Pictures → cinema", menuPlus:"••• More",
+      menuBuzz:"🔥 Buzz clip", menuWan:"🎥 Cinema shot (WAN 2.2)", loadMine:"📂 Load my video", backStudio:"✨ Live studio",
+      cast:"Who talks?", style:"Visual style", voice:"Studio voice", voiceSettings:"Fine audio & ElevenLabs settings",
+      stability:"Stability", expressivity:"Expressivity", ambience:"Ambience",
+      elNote:"Server proxy (/api/elevenlabs/*) is used automatically when deployed. Optional session key below for local testing only:",
+      elSave:"Save key", elClear:"Clear", elSaved:"ElevenLabs local key active.", elCleared:"Local key cleared.",
+      modeProxy:"ElevenLabs Studio (Server)", modeLocal:"ElevenLabs Studio (Local)", modeFallback:"Studio Voice (Smart local)",
+      duration:"How long?", exportTitle:"Export HD", exportVideo:"🎬 Export Video HD", exportPng:"📸 Poster PNG HD",
+      exporting:"Recording HD video… touch again to finish.", exported:"HD video ready!", pngSaved:"Poster PNG HD downloaded.",
+      episodes:"Episodes", clips:"Best-moment clips",
       casts:[["animals","🍎 Fruits & veggies"],["animals2","🐰 Animals"],["plants","🌿 Herbs & plants"],["objects","✨ Living objects"]],
       castKeys:{animals:"fruits",animals2:"animals",plants:"plants",objects:"objects"},
       durations:[["1","1 minute"],["2","2 minutes"],["3","3 minutes"]],
       eps:[["animot-fruits-cinema2050-en.mp4","Cinema 2050 fruits"],["animot-episode-1-en.mp4","Animals"],
            ["animot-fruits-episode-1-en.mp4","Fruits"],["animot-plantes-episode-1-en.mp4","Plants"],["animot-episode-1.mp4","Animaux FR"],["animot-assemblage-images-en.mp4","🖼 Pictures"]],
-      ready:"Ready", copy:"Copy", copied:"Copied!", download:"Download",
+      ready:"Studio scene live", replay:"▶ Replay", copy:"Copy", copied:"Copied!", download:"Download",
       buzzText:"A huge-audience video, legally: yours, Creative Commons, or written permission. Never republished without permission.",
       buzzTitle:"Video title", buzzUrl:"Video link", buzzViews:"Views", buzzGo:"Prepare my clip",
       buzzRights:[["mine","Mine"],["cc-by","Creative Commons"],["permission","Written permission"],["commentary","Someone else's"],["unknown","I don't know"]],
       assemblageText:"Your pictures, or legally free pictures (CC0, public domain, CC BY, credits kept). One beautiful video.",
-      assemblageSee:"▶ Preview", assemblageGo:"Make my video",
-      assemblageNone:"Choose at least 2 pictures first.", assemblageChosen:n=>n+" picture(s) chosen.",
-      assemblageRecording:"Making it… touch again to stop.", assemblageDone:"Your video is ready.",
+      assemblageSee:"▶ Preview", assemblageGo:"Make my video", assemblageClear:"Reset backdrop",
+      assemblageNone:"Choose at least 1 picture first.", assemblageChosen:n=>n+" picture(s) loaded in studio.",
+      assemblageRecording:"Recording… touch again to stop.", assemblageDone:"Your video is ready.",
       buzzScore:"Buzz score",
-      send:"Send this to Muse. It makes the cartoon. Nothing is published without your yes.",
+      send:"Scene playing live with synced voice & subtitles. Nothing is published without your yes.",
       wanText:"One beautiful silent 5-second shot, free. Voices and mouths added by ANIMOT.",
       wanPrepare:"Prepare the shot", wanCopy:"Copy", freeSpace:"Free space ",
-      imported:"Imported: ", importedEnd:". Send it to Muse for voices and subtitles.",
-      loaded:"Your video is on screen.", missing:"Not online yet. Write your idea, touch Create.",
-      queue:n=>"Queue on your phone: "+n+" shot(s)."},
-    fr:{tagline:"tout le monde parle", consigne:"Écris ton idée. Touche Créer.",
-      idea:"Ton idée… ex : ils cherchent la lune", create:"Créer", tools:"Outils", close:"Fermer", back:"← Retour",
-      menuQui:"🍎 Qui parle ?", menuVideos:"🎬 Mes vidéos", menuImages:"🖼 Images → vidéo", menuPlus:"••• Plus",
-      menuBuzz:"🔥 Clip buzz", menuWan:"🎥 Plan cinéma (WAN 2.2)", loadMine:"📂 Charger ma vidéo",
-      cast:"Qui parle ?", duration:"Combien de temps ?", episodes:"Épisodes", clips:"Clips meilleurs moments",
+      imported:"Imported: ", importedEnd:". Ready for voices and subtitles.",
+      loaded:"Your video is on screen.", missing:"Episode not bundled locally — live Studio is ready!",
+      queue:n=>"Queue on your phone: "+n+" shot(s)."
+    },
+    fr:{
+      tagline:"studio · tout le monde parle",
+      consigne:"Écris ton idée. Touche Créer.",
+      idea:"Ton idée… ex : ils cherchent la lune",
+      create:"Créer", tools:"Outils", close:"Fermer", back:"← Retour",
+      menuQui:"✨ Personnages, style & voix", menuVideos:"🎬 Export & vidéos", menuImages:"🖼 Images → cinéma", menuPlus:"••• Plus",
+      menuBuzz:"🔥 Clip buzz", menuWan:"🎥 Plan cinéma (WAN 2.2)", loadMine:"📂 Charger ma vidéo", backStudio:"✨ Studio en direct",
+      cast:"Qui parle ?", style:"Style visuel", voice:"Voix studio", voiceSettings:"Réglages audio & ElevenLabs",
+      stability:"Stabilité", expressivity:"Expressivité", ambience:"Ambiance",
+      elNote:"Le proxy serveur (/api/elevenlabs/*) s'active automatiquement en ligne. Clé locale optionnelle ci-dessous pour test local uniquement :",
+      elSave:"Activer clé", elClear:"Effacer", elSaved:"Clé ElevenLabs locale active.", elCleared:"Clé locale effacée.",
+      modeProxy:"ElevenLabs Studio (Serveur)", modeLocal:"ElevenLabs Studio (Local)", modeFallback:"Voix Studio (Repli local)",
+      duration:"Combien de temps ?", exportTitle:"Export HD", exportVideo:"🎬 Exporter Vidéo HD", exportPng:"📸 Affiche PNG HD",
+      exporting:"Enregistrement vidéo HD… touche encore pour terminer.", exported:"Vidéo HD prête !", pngSaved:"Affiche PNG HD téléchargée.",
+      episodes:"Épisodes", clips:"Clips meilleurs moments",
       casts:[["animals","🍎 Fruits et légumes"],["animals2","🐰 Animaux"],["plants","🌿 Herbes et plantes"],["objects","✨ Objets vivants"]],
       castKeys:{animals:"fruits",animals2:"animals",plants:"plants",objects:"objects"},
       durations:[["1","1 minute"],["2","2 minutes"],["3","3 minutes"]],
       eps:[["animot-fruits-cinema2050-en.mp4","Cinéma 2050 fruits"],["animot-episode-1-en.mp4","Animaux"],
            ["animot-fruits-episode-1-en.mp4","Fruits"],["animot-plantes-episode-1-en.mp4","Plantes"],["animot-episode-1.mp4","Animaux FR"],["animot-assemblage-images-en.mp4","🖼 Images"]],
-      ready:"Prêt", copy:"Copier", copied:"Copié !", download:"Télécharger",
+      ready:"Scène studio lancée", replay:"▶ Rejouer", copy:"Copier", copied:"Copié !", download:"Télécharger",
       buzzText:"Une vidéo à énorme audience, légalement : à toi, Creative Commons, ou autorisation écrite. Jamais republiée sans autorisation.",
       buzzTitle:"Titre de la vidéo", buzzUrl:"Lien de la vidéo", buzzViews:"Vues", buzzGo:"Préparer mon clip",
       buzzRights:[["mine","À moi"],["cc-by","Creative Commons"],["permission","Autorisation écrite"],["commentary","À quelqu'un d'autre"],["unknown","Je ne sais pas"]],
       assemblageText:"Tes images, ou des images légalement libres (CC0, domaine public, CC BY, crédits gardés). Une belle vidéo.",
-      assemblageSee:"▶ Aperçu", assemblageGo:"Faire ma vidéo",
-      assemblageNone:"Choisis d'abord au moins 2 images.", assemblageChosen:n=>n+" image(s) choisie(s).",
-      assemblageRecording:"Je la fais… touche encore pour arrêter.", assemblageDone:"Ta vidéo est prête.",
+      assemblageSee:"▶ Aperçu", assemblageGo:"Faire ma vidéo", assemblageClear:"Décor par défaut",
+      assemblageNone:"Choisis d'abord au moins 1 image.", assemblageChosen:n=>n+" image(s) chargée(s) dans le studio.",
+      assemblageRecording:"Enregistrement… touche encore pour arrêter.", assemblageDone:"Ta vidéo est prête.",
       buzzScore:"Score buzz",
-      send:"Envoie ça à Muse. Il fabrique le dessin animé. Rien n'est publié sans ton oui.",
+      send:"Scène lancée en direct avec voix et sous-titres synchronisés. Exporte en HD ou copie ton pack réseaux.",
       wanText:"Un beau plan muet de 5 secondes, gratuit. Voix et bouche ajoutées par ANIMOT.",
       wanPrepare:"Préparer le plan", wanCopy:"Copier", freeSpace:"Espace gratuit ",
-      imported:"Importé : ", importedEnd:". Envoie-le à Muse pour voix et sous-titres.",
-      loaded:"Ta vidéo est à l'écran.", missing:"Pas encore en ligne. Écris ton idée, touche Créer.",
-      queue:n=>"File sur ton téléphone : "+n+" plan(s)."}
+      imported:"Importé : ", importedEnd:". Prêt pour voix et sous-titres.",
+      loaded:"Ta vidéo est à l'écran.", missing:"Épisode non inclus en local — le Studio en direct reste prêt !",
+      queue:n=>"File sur ton téléphone : "+n+" plan(s)."
+    }
   };
+
   let lang = localStorage.getItem("animot-lang") || "en";
   let castKey = "fruits", minutes = "1", buzzRights = "unknown";
+  let activeRecorder = null, recorderChunks = [], objectUrls = [];
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[<>&"]/g, "");
-  function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("visible");
-    clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("visible"),2600); }
+
+  function trackUrl(u){ objectUrls.push(u); return u; }
+  function cleanupUrls(){ objectUrls.forEach(u=>{ try{ URL.revokeObjectURL(u); }catch(e){} }); objectUrls = []; }
+
+  function toast(msg){
+    const t = $("toast"); t.textContent = msg; t.classList.add("visible");
+    clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove("visible"), 2600);
+  }
+
+  // Initialize Studio Voice & Cinema 2050 Engine
+  const voice = AnimotVoice.createEngine();
+  const studio = AnimotStudio.createStudio($("studio-canvas"), voice);
+
+  studio.onPlayState(isPlaying => {
+    $("hud-play").textContent = isPlaying ? "⏹" : "▶";
+    $("hud-play").classList.toggle("actif", isPlaying);
+  });
+
+  function updateVoiceBadge(){
+    const t = T[lang];
+    const m = voice.getMode();
+    $("voice-status").textContent = m === "elevenlabs-proxy" ? t.modeProxy
+      : (m === "elevenlabs-local" ? t.modeLocal : t.modeFallback);
+  }
+  voice.checkServerStatus().then(updateVoiceBadge);
+
   /* One panel at a time. The menu is the only door. */
   function montrer(id){
-    document.querySelectorAll(".panneau").forEach(p=>p.classList.toggle("visible",p.id===id));
-    $("tiroir").scrollTop=0;
+    document.querySelectorAll(".panneau").forEach(p=>p.classList.toggle("visible", p.id === id));
+    $("tiroir").scrollTop = 0;
   }
   function ouvrirTiroir(panel){
     $("tiroir").classList.add("ouvert");
-    $("outils").setAttribute("aria-expanded","true");
-    $("outils").textContent=T[lang].close;
-    montrer(panel||"p-menu");
+    $("outils").setAttribute("aria-expanded", "true");
+    $("outils").textContent = T[lang].close;
+    montrer(panel || "p-menu");
   }
   function fermerTiroir(){
     $("tiroir").classList.remove("ouvert");
-    $("outils").setAttribute("aria-expanded","false");
-    $("outils").textContent=T[lang].tools;
+    $("outils").setAttribute("aria-expanded", "false");
+    $("outils").textContent = T[lang].tools;
   }
-  document.querySelectorAll("[data-panel]").forEach(b=>b.onclick=()=>montrer(b.dataset.panel));
-  function boutons(id, items, fn){
-    const zone=$(id); zone.innerHTML="";
-    items.forEach(([valeur,label],i)=>{
-      const b=document.createElement("button"); b.textContent=label;
-      if(i===0)b.classList.add("actif");
-      b.onclick=()=>{zone.querySelectorAll("button").forEach(x=>x.classList.remove("actif"));
-        b.classList.add("actif"); fn(valeur);};
+  document.querySelectorAll("[data-panel]").forEach(b=>b.onclick = ()=>montrer(b.dataset.panel));
+
+  function boutons(id, items, fn, initialValue){
+    const zone = $(id); zone.innerHTML = "";
+    items.forEach(([valeur, label], i)=>{
+      const b = document.createElement("button"); b.textContent = label;
+      if ((initialValue !== undefined && valeur === initialValue) || (initialValue === undefined && i === 0)) {
+        b.classList.add("actif");
+      }
+      b.onclick = ()=>{
+        zone.querySelectorAll("button").forEach(x=>x.classList.remove("actif"));
+        b.classList.add("actif");
+        fn(valeur);
+      };
       zone.appendChild(b);
     });
   }
+
+  function showStudioStage(){
+    $("lecteur").pause();
+    $("lecteur").hidden = true;
+    $("studio-canvas").hidden = false;
+  }
+
+  function showVideoPlayer(src, label){
+    studio.stop();
+    $("studio-canvas").hidden = true;
+    const v = $("lecteur");
+    v.hidden = false;
+    v.src = src;
+    v.play().catch(()=>{});
+    if (label) toast(label);
+  }
+
+  function chargerEpisode(src){
+    fetch(src, { method: "HEAD" }).then(r=>{
+      if (r.ok && (r.headers.get("content-type") || "").startsWith("video/")) {
+        showVideoPlayer(src, T[lang].loaded);
+      } else {
+        showStudioStage();
+        toast(T[lang].missing);
+      }
+    }).catch(()=>{
+      showStudioStage();
+      toast(T[lang].missing);
+    });
+  }
+
+  function toggleRecordHd(){
+    const t = T[lang];
+    if (activeRecorder && activeRecorder.state === "recording") {
+      activeRecorder.stop();
+      return;
+    }
+    if (typeof MediaRecorder === "undefined" || !$("studio-canvas").captureStream) {
+      studio.exportPng("animot-studio-hd.png").then(()=>toast(t.pngSaved));
+      return;
+    }
+    showStudioStage();
+    const canvasStream = $("studio-canvas").captureStream(30);
+    const audioStream = voice.getRecordStream();
+    const tracks = canvasStream.getVideoTracks().concat(audioStream ? audioStream.getAudioTracks() : []);
+    const combined = new MediaStream(tracks);
+    const mime = ["video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"]
+      .find(m => MediaRecorder.isTypeSupported(m)) || "";
+    recorderChunks = [];
+    try {
+      activeRecorder = mime ? new MediaRecorder(combined, { mimeType: mime, videoBitsPerSecond: 6000000 }) : new MediaRecorder(combined);
+    } catch (e) {
+      toast(t.pngSaved);
+      studio.exportPng("animot-studio-hd.png");
+      return;
+    }
+    activeRecorder.ondataavailable = ev => { if (ev.data && ev.data.size > 0) recorderChunks.push(ev.data); };
+    activeRecorder.onstop = ()=>{
+      $("hud-rec").classList.remove("actif");
+      tracks.forEach(tr => { if (tr.kind === "video") tr.stop(); });
+      const blob = new Blob(recorderChunks, { type: activeRecorder.mimeType || "video/webm" });
+      const url = trackUrl(URL.createObjectURL(blob));
+      const ext = (activeRecorder.mimeType || "").includes("mp4") ? "mp4" : "webm";
+      const a = document.createElement("a");
+      a.href = url; a.download = "animot-studio-hd." + ext;
+      document.body.appendChild(a); a.click(); a.remove();
+      toast(t.exported);
+      activeRecorder = null;
+    };
+    activeRecorder.start(250);
+    $("hud-rec").classList.add("actif");
+    if (!studio.isPlaying()) studio.play();
+    toast(t.exporting);
+  }
+
   function appliquerLangue(){
-    const t=T[lang]; document.documentElement.lang=lang;
-    $("lang-en").classList.toggle("actif",lang==="en");
-    $("lang-fr").classList.toggle("actif",lang==="fr");
-    $("t-tagline").textContent=t.tagline;
-    $("consigne").textContent=t.consigne;
-    $("idee").placeholder=t.idea;
-    $("creer").textContent=t.create;
-    $("outils").textContent=$("tiroir").classList.contains("ouvert")?t.close:t.tools;
-    $("m-qui").textContent=t.menuQui; $("m-videos").textContent=t.menuVideos;
-    $("m-images").textContent=t.menuImages; $("m-plus").textContent=t.menuPlus;
-    $("m-buzz").textContent=t.menuBuzz; $("m-wan").textContent=t.menuWan;
-    document.querySelectorAll(".retour").forEach(b=>b.textContent=t.back);
-    $("charger-bouton").textContent=t.loadMine;
-    $("t-cast").textContent=t.cast; $("t-duration").textContent=t.duration;
-    $("t-episodes").textContent=t.episodes; $("t-clips").textContent=t.clips;
-    boutons("personnages",t.casts,v=>castKey=t.castKeys[v]); castKey="fruits";
-    boutons("durees",t.durations,v=>minutes=v); minutes="1";
-    boutons("episodes",t.eps,src=>chargerEpisode(src,true));
-    boutons("clips",[["animot-fruits-cinema2050-en-clip1.mp4","Clip 1 · 25s"],
-      ["animot-fruits-cinema2050-en-clip2.mp4","Clip 2 · 25s"],
-      ["animot-fruits-cinema2050-en-clip3.mp4","Clip 3 · 25s"]],
-      src=>chargerEpisode(src,true));
-    $("t-buzz-text").textContent=t.buzzText;
-    $("buzz-sources").innerHTML=AnimotBuzz.SOURCES.map(s=>
-      '<a href="'+s.url+'" target="_blank" rel="noopener">'+esc(s.label[lang])+"</a>").join(" · ");
-    $("buzz-titre").placeholder=t.buzzTitle; $("buzz-url").placeholder=t.buzzUrl;
-    $("buzz-vues").placeholder=t.buzzViews; $("buzz-analyser").textContent=t.buzzGo;
-    boutons("buzz-droits",t.buzzRights,v=>buzzRights=v); buzzRights="unknown";
-    document.querySelectorAll("#buzz-droits button").forEach(b=>b.classList.remove("actif"));
-    $("t-assemblage-text").textContent=t.assemblageText;
-    $("assemblage-sources").innerHTML=AnimotAssemblage.SOURCES.map(s=>
-      '<a href="'+s.url+'" target="_blank" rel="noopener">'+esc(s.label[lang])+"</a>").join(" · ");
-    $("assemblage-voir").textContent=t.assemblageSee;
-    $("assemblage-assembler").textContent=t.assemblageGo;
-    $("t-wan-text").textContent=t.wanText;
-    $("wan-preparer").textContent=t.wanPrepare; $("wan-copier").textContent=t.wanCopy;
-    $("wan-espaces").innerHTML=AnimotWan.ESPACES_PUBLICS.map((u,i)=>
-      '<a href="'+u+'" target="_blank" rel="noopener">'+t.freeSpace+(i+1)+"</a>").join(" · ");
+    const t = T[lang]; document.documentElement.lang = lang;
+    $("lang-en").classList.toggle("actif", lang === "en");
+    $("lang-fr").classList.toggle("actif", lang === "fr");
+    $("t-tagline").textContent = t.tagline;
+    $("consigne").textContent = t.consigne;
+    $("idee").placeholder = t.idea;
+    $("creer").textContent = t.create;
+    $("outils").textContent = $("tiroir").classList.contains("ouvert") ? t.close : t.tools;
+    $("m-qui").textContent = t.menuQui;
+    $("m-videos").textContent = t.menuVideos;
+    $("m-images").textContent = t.menuImages;
+    $("m-plus").textContent = t.menuPlus;
+    $("m-buzz").textContent = t.menuBuzz;
+    $("m-wan").textContent = t.menuWan;
+    document.querySelectorAll(".retour").forEach(b=>b.textContent = t.back);
+    $("charger-bouton").textContent = t.loadMine;
+    $("retour-studio").textContent = t.backStudio;
+    $("t-cast").textContent = t.cast;
+    $("t-style").textContent = t.style;
+    $("t-voice").textContent = t.voice;
+    $("t-voice-settings").textContent = t.voiceSettings;
+    $("t-stability").textContent = t.stability;
+    $("t-expressivity").textContent = t.expressivity;
+    $("t-ambience").textContent = t.ambience;
+    $("t-el-note").textContent = t.elNote;
+    $("el-save").textContent = t.elSave;
+    $("el-clear").textContent = t.elClear;
+    $("t-duration").textContent = t.duration;
+    $("t-export").textContent = t.exportTitle;
+    $("export-video-btn").textContent = t.exportVideo;
+    $("export-png-btn").textContent = t.exportPng;
+    $("t-episodes").textContent = t.episodes;
+    $("t-clips").textContent = t.clips;
+    $("t-assemblage-text").textContent = t.assemblageText;
+    $("assemblage-apercu").textContent = t.assemblageSee;
+    $("assemblage-creer").textContent = t.assemblageGo;
+    $("assemblage-effacer").textContent = t.assemblageClear;
+    $("t-buzz-text").textContent = t.buzzText;
+    $("buzz-titre").placeholder = t.buzzTitle;
+    $("buzz-url").placeholder = t.buzzUrl;
+    $("buzz-vues").placeholder = t.buzzViews;
+    $("buzz-analyser").textContent = t.buzzGo;
+    $("t-wan-text").textContent = t.wanText;
+    $("wan-preparer").textContent = t.wanPrepare;
+    $("wan-copier").textContent = t.wanCopy;
+
+    boutons("personnages", t.casts, v=>{
+      castKey = t.castKeys[v];
+      studio.setStory($("idee").value, castKey, lang);
+    });
+    boutons("styles", AnimotStudio.PRESETS.map(p=>[p.id, lang === "fr" ? p.labelFr : p.labelEn]), id=>{
+      studio.setPreset(id);
+    }, studio.getPresetId());
+    boutons("voix-liste", AnimotVoice.STUDIO_VOICES.map(v=>[v.id, lang === "fr" ? v.labelFr : v.labelEn]), id=>{
+      voice.setVoiceProfile(id);
+    }, voice.getVoiceProfile().id);
+    boutons("durees", t.durations, v=>{ minutes = v; }, minutes);
+    boutons("episodes", t.eps, src=>chargerEpisode(src));
+    boutons("clips", [
+      ["animot-fruits-cinema2050-en-clip1.mp4", "Clip 1 · 25s"],
+      ["animot-fruits-cinema2050-en-clip2.mp4", "Clip 2 · 25s"],
+      ["animot-fruits-cinema2050-en-clip3.mp4", "Clip 3 · 25s"]
+    ], src=>chargerEpisode(src));
+    boutons("buzz-droits", t.buzzRights, v=>{ buzzRights = v; }, buzzRights);
+
+    $("assemblage-sources").innerHTML = AnimotAssemblage.SOURCES
+      .map(s=>'<a href="'+s.url+'" target="_blank" rel="noopener">'+esc(s.label[lang] || s.label.en)+'</a>').join(" · ");
+    $("buzz-sources").innerHTML = AnimotBuzz.SOURCES
+      .map(s=>'<a href="'+s.url+'" target="_blank" rel="noopener">'+esc(s.label[lang] || s.label.en)+'</a>').join(" · ");
+    $("wan-espaces").innerHTML = AnimotWan.ESPACES_PUBLICS
+      .map((u,i)=>'<a href="'+u+'" target="_blank" rel="noopener">'+t.freeSpace+(i+1)+'</a>').join(" · ");
+
+    updateVoiceBadge();
+    studio.setStory($("idee").value, castKey, lang);
   }
-  $("lang-en").onclick=()=>{lang="en";localStorage.setItem("animot-lang",lang);appliquerLangue();};
-  $("lang-fr").onclick=()=>{lang="fr";localStorage.setItem("animot-lang",lang);appliquerLangue();};
-  $("outils").onclick=()=>{
-    if($("tiroir").classList.contains("ouvert")) fermerTiroir(); else ouvrirTiroir("p-menu");
+
+  $("idee").oninput = ()=>studio.setStory($("idee").value, castKey, lang);
+
+  // Stage HUD interactions
+  $("hud-play").onclick = ()=>{
+    showStudioStage();
+    if (studio.isPlaying()) studio.stop();
+    else studio.play();
   };
-  $("charger-bouton").onclick=()=>$("charger").click();
-  $("charger").onchange=e=>{
-    const f=e.target.files[0]; if(!f)return;
-    $("lecteur").src=URL.createObjectURL(f); fermerTiroir(); toast(T[lang].loaded);
+  $("hud-sound").onclick = ()=>{
+    const next = !voice.isMuted();
+    voice.setMuted(next);
+    $("hud-sound").textContent = next ? "🔇" : "🔊";
   };
-  async function copier(texte){
-    try{ await navigator.clipboard.writeText(texte); toast(T[lang].copied); }
-    catch(e){ toast(texte.slice(0,80)); }
-  }
-  /* Create = one card. The social texts hide behind copy buttons, not on screen. */
-  $("creer").onclick=()=>{
-    const t=T[lang], idee=$("idee").value.trim();
-    const p=AnimotSocial.pack(castKey, idee, minutes, lang);
-    const plateformes=[["YouTube",p.youtube],["TikTok",p.tiktok],["Instagram",p.instagram],["X",p.x]];
-    $("resultat").innerHTML =
-      '<div class="carte"><h3>'+t.ready+'</h3><pre>'+esc(p.request)+'</pre>'+
-      '<p class="petit">'+t.send+'</p>'+
-      '<button id="copie-demande">'+t.copy+'</button> '+
-      ($("lecteur").readyState>0&&$("lecteur").currentSrc?'<a class="lien-bouton" href="'+$("lecteur").currentSrc+'" download>'+t.download+'</a>':'')+
-      '<div class="choix" style="margin-top:10px">'+
-      plateformes.map(([nom],i)=>'<button class="secondaire" data-copie="'+i+'">'+t.copy+' '+nom+'</button>').join("")+
-      '</div></div>';
-    $("copie-demande").onclick=()=>copier(p.request);
-    document.querySelectorAll("[data-copie]").forEach(b=>
-      b.onclick=()=>copier(plateformes[Number(b.dataset.copie)][1]));
+  $("hud-preset").onclick = ()=>{
+    const p = studio.cyclePreset();
+    toast(lang === "fr" ? p.labelFr : p.labelEn);
+    boutons("styles", AnimotStudio.PRESETS.map(x=>[x.id, lang === "fr" ? x.labelFr : x.labelEn]), id=>studio.setPreset(id), p.id);
+  };
+  $("hud-png").onclick = ()=>studio.exportPng("animot-studio-hd.png").then(()=>toast(T[lang].pngSaved));
+  $("hud-rec").onclick = toggleRecordHd;
+
+  // Voice fine controls
+  $("sl-stability").oninput = e=>voice.setSettings({ stability: Number(e.target.value) });
+  $("sl-expressivity").oninput = e=>voice.setSettings({ expressivity: Number(e.target.value) });
+  $("sl-ambience").oninput = e=>voice.setSettings({ ambientLevel: Number(e.target.value) });
+  $("el-save").onclick = ()=>{
+    voice.setLocalApiKey($("el-key").value);
+    $("el-key").value = "";
+    updateVoiceBadge();
+    toast(T[lang].elSaved);
+  };
+  $("el-clear").onclick = ()=>{
+    voice.setLocalApiKey("");
+    updateVoiceBadge();
+    toast(T[lang].elCleared);
+  };
+
+  // Language & drawer buttons
+  $("lang-en").onclick = ()=>{ lang = "en"; localStorage.setItem("animot-lang", "en"); appliquerLangue(); };
+  $("lang-fr").onclick = ()=>{ lang = "fr"; localStorage.setItem("animot-lang", "fr"); appliquerLangue(); };
+  $("outils").onclick = ()=>$("tiroir").classList.contains("ouvert") ? fermerTiroir() : ouvrirTiroir("p-menu");
+  $("charger-bouton").onclick = ()=>$("charger").click();
+  $("retour-studio").onclick = ()=>{ showStudioStage(); fermerTiroir(); };
+  $("export-video-btn").onclick = toggleRecordHd;
+  $("export-png-btn").onclick = ()=>studio.exportPng("animot-studio-hd.png").then(()=>toast(T[lang].pngSaved));
+  $("charger").onchange = e=>{
+    const f = e.target.files[0]; if (!f) return;
+    showVideoPlayer(trackUrl(URL.createObjectURL(f)), T[lang].loaded);
+    fermerTiroir();
+  };
+
+  // Create: immediately animates the user's idea on the Studio stage + opens clean result & copyable social pack
+  $("creer").onclick = ()=>{
+    const t = T[lang];
+    const idea = $("idee").value.trim();
+    showStudioStage();
+    studio.setStory(idea, castKey, lang);
+    studio.play();
+
+    const pack = AnimotSocial.pack(castKey, idea, minutes, lang);
+    const btns = [
+      ["YouTube", pack.youtube],
+      ["TikTok", pack.tiktok],
+      ["Instagram", pack.instagram],
+      ["X", pack.x]
+    ].map(([nom, txt])=>'<button class="secondaire" data-copie="'+esc(encodeURIComponent(txt))+'">'+t.copy+' '+nom+'</button>').join("");
+
+    $("resultat").innerHTML = '<div class="carte">'
+      + '<h3>✨ '+t.ready+' — '+esc(pack.title)+'</h3>'
+      + '<p class="petit">'+t.send+'</p>'
+      + '<div>'
+      + '<button id="res-replay">'+t.replay+'</button>'
+      + '<button id="res-video" class="secondaire">'+t.exportVideo+'</button>'
+      + '<button id="res-png" class="secondaire">'+t.exportPng+'</button>'
+      + '</div>'
+      + '<div style="margin-top:6px">'+btns+'</div>'
+      + '</div>';
+
+    $("res-replay").onclick = ()=>{ showStudioStage(); studio.play(); };
+    $("res-video").onclick = toggleRecordHd;
+    $("res-png").onclick = ()=>studio.exportPng("animot-studio-hd.png").then(()=>toast(t.pngSaved));
+    $("resultat").querySelectorAll("[data-copie]").forEach(b=>{
+      b.onclick = ()=>{
+        const txt = decodeURIComponent(b.dataset.copie);
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(()=>{});
+        toast(t.copied);
+      };
+    });
     ouvrirTiroir("p-resultat");
   };
-  $("buzz-analyser").onclick=()=>{
-    const t=T[lang];
-    const a=AnimotBuzz.analyser({title:$("buzz-titre").value,url:$("buzz-url").value,
-      views:$("buzz-vues").value,rights:buzzRights,
-      license:buzzRights==="cc-by"?"Creative Commons BY (à vérifier sur la vidéo)":""},minutes,lang);
-    $("buzz-resultat").innerHTML=
-      '<div class="carte"><h3>'+t.buzzScore+" : "+a.score.total+"/100 · "+esc(a.score.tier)+"</h3>"+
-      "<pre>"+esc(a.droits.label)+(a.droits.credit?"\n"+esc(a.droits.credit):"")+"</pre>"+
-      "<p class='petit'>"+t.send+"</p><pre>"+esc(a.request)+"</pre>"+
-      '<button id="buzz-copie">'+t.copy+"</button></div>";
-    $("buzz-copie").onclick=()=>copier(a.request);
-    $("buzz-resultat").scrollIntoView({behavior:"smooth",block:"start"});
+
+  // Pictures → Cinema backdrop & video
+  let loadedImgs = [];
+  $("assemblage-images").onchange = e=>{
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    loadedImgs = [];
+    let pending = files.length;
+    files.forEach(f=>{
+      const img = new Image();
+      img.onload = ()=>{
+        loadedImgs.push(img);
+        pending--;
+        if (pending === 0) {
+          studio.setCustomImages(loadedImgs);
+          $("assemblage-etat").textContent = T[lang].assemblageChosen(loadedImgs.length);
+          showStudioStage();
+          toast(T[lang].assemblageChosen(loadedImgs.length));
+        }
+      };
+      img.src = trackUrl(URL.createObjectURL(f));
+    });
   };
-  // Assemblage d'images : aperçu zoom lent cinéma + enregistrement réel.
-  let assemblageImgs=[], assemblageAnim=null, assemblageRec=null;
-  $("assemblage-images").onchange=async e=>{
-    assemblageImgs=[];
-    for(const f of e.target.files){
-      const img=new Image(); img.src=URL.createObjectURL(f);
-      await img.decode().catch(()=>{});
-      assemblageImgs.push({img,name:f.name});
-    }
-    $("assemblage-liste").textContent=assemblageImgs.length?
-      T[lang].assemblageChosen(assemblageImgs.length):T[lang].assemblageNone;
-    if(assemblageImgs.length) dessinerAssemblage(0);
+  $("assemblage-apercu").onclick = ()=>{
+    if (!loadedImgs.length) { toast(T[lang].assemblageNone); return; }
+    showStudioStage();
+    studio.play();
+    fermerTiroir();
   };
-  function dessinerAssemblage(t){
-    const c=$("assemblage-apercu"), x=c.getContext("2d");
-    c.style.display="block";
-    const total=Number(minutes)*60, n=Math.max(1,assemblageImgs.length), par=total/n;
-    const i=Math.min(n-1,Math.floor(t/par)), local=(t-i*par)/par;
-    const {img}=assemblageImgs[i];
-    const zoom=(i%2===0?1+0.16*local:1.16-0.16*local);
-    const echelle=Math.max(720/img.width,1280/img.height)*zoom;
-    const w=img.width*echelle, h=img.height*echelle;
-    x.fillStyle="#000"; x.fillRect(0,0,720,1280);
-    x.drawImage(img,(720-w)/2,(1280-h)/2,w,h);
-    if(local>0.92 && i<n-1){
-      const s=assemblageImgs[i+1].img, e2=Math.max(720/s.width,1280/s.height);
-      x.globalAlpha=(local-0.92)/0.08;
-      x.drawImage(s,(720-s.width*e2)/2,(1280-s.height*e2)/2,s.width*e2,s.height*e2);
-      x.globalAlpha=1;
-    }
-    const idee=$("idee").value.trim();
-    if(idee){ x.font="bold 44px system-ui"; x.textAlign="center";
-      x.lineWidth=8; x.strokeStyle="rgba(0,0,0,.85)"; x.fillStyle="#fff";
-      x.strokeText(idee.slice(0,42),360,1120,640); x.fillText(idee.slice(0,42),360,1120,640); }
+  $("assemblage-creer").onclick = ()=>{
+    if (!loadedImgs.length) { toast(T[lang].assemblageNone); return; }
+    toggleRecordHd();
+  };
+  $("assemblage-effacer").onclick = ()=>{
+    loadedImgs = [];
+    studio.setCustomImages([]);
+    $("assemblage-etat").textContent = "";
+    toast(T[lang].assemblageClear);
+  };
+
+  // Buzz clip panel
+  $("buzz-analyser").onclick = ()=>{
+    const t = T[lang];
+    const res = AnimotBuzz.analyser({
+      title: $("buzz-titre").value,
+      url: $("buzz-url").value,
+      views: Number($("buzz-vues").value || 0),
+      rights: buzzRights,
+      lang: lang
+    });
+    $("buzz-resultat").innerHTML = '<div class="carte">'
+      + '<h3>'+t.buzzScore+': '+res.score.total+'/100 · '+esc(res.droits.code)+'</h3>'
+      + '<p class="petit">'+esc(res.droits.why || res.droits.message || res.hook)+'</p>'
+      + '</div>';
+  };
+
+  // WAN 2.2 panel
+  let wanQueue = [];
+  $("wan-preparer").onclick = ()=>{
+    const d = AnimotWan.construireDemande(castKey, $("idee").value, "");
+    const txt = AnimotWan.demandeCopiable(d);
+    const ta = $("wan-demande");
+    ta.value = txt; ta.style.display = "block";
+    wanQueue.push(d);
+    $("wan-file").textContent = T[lang].queue(wanQueue.length);
+  };
+  $("wan-copier").onclick = ()=>{
+    const txt = $("wan-demande").value;
+    if (txt && navigator.clipboard) navigator.clipboard.writeText(txt).catch(()=>{});
+    toast(T[lang].copied);
+  };
+  $("wan-import").onchange = e=>{
+    const f = e.target.files[0]; if (!f) return;
+    $("wan-apercu").innerHTML = '<p class="petit">'+T[lang].imported+esc(f.name)+T[lang].importedEnd+'</p>';
+    showVideoPlayer(trackUrl(URL.createObjectURL(f)), T[lang].loaded);
+  };
+
+  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    navigator.serviceWorker.register("sw.js").catch(()=>{});
   }
-  function jouerAssemblage(debut){
-    const total=Number(minutes)*60;
-    const pas=now=>{ const t=(now-debut)/1000;
-      if(t>=total){ assemblageAnim=null; if(assemblageRec) assemblageRec.stop(); return; }
-      dessinerAssemblage(t); assemblageAnim=requestAnimationFrame(pas); };
-    assemblageAnim=requestAnimationFrame(pas);
-  }
-  $("assemblage-voir").onclick=()=>{
-    if(assemblageImgs.length<2){ toast(T[lang].assemblageNone); return; }
-    if(assemblageAnim) cancelAnimationFrame(assemblageAnim);
-    jouerAssemblage(performance.now());
-  };
-  $("assemblage-assembler").onclick=()=>{
-    const t=T[lang];
-    if(assemblageRec){ assemblageRec.stop(); return; }
-    if(assemblageImgs.length<2){ toast(t.assemblageNone); return; }
-    const images=assemblageImgs.map(x=>({title:x.name,license:"mine"}));
-    const a=AnimotAssemblage.analyser(images,minutes,lang,$("idee").value.trim());
-    $("assemblage-resultat").innerHTML=
-      '<div class="carte"><h3>'+t.ready+" · "+minutes+" min</h3><pre>"+esc(a.request)+"</pre>"+
-      '<button id="assemblage-copie">'+t.copy+"</button></div>";
-    $("assemblage-copie").onclick=()=>copier(a.request);
-    const c=$("assemblage-apercu");
-    const flux=c.captureStream(24);
-    try{
-      const ac=new (window.AudioContext||window.webkitAudioContext)();
-      const dest=ac.createMediaStreamDestination();
-      [261.63,329.63,392].forEach(f=>{ const o=ac.createOscillator(),g=ac.createGain();
-        o.frequency.value=f; g.gain.value=0.035; o.connect(g); g.connect(dest); o.start(); });
-      dest.stream.getAudioTracks().forEach(tr=>flux.addTrack(tr));
-    }catch(e){}
-    const morceaux=[];
-    assemblageRec=new MediaRecorder(flux,{mimeType:MediaRecorder.isTypeSupported("video/webm;codecs=vp9")?"video/webm;codecs=vp9":"video/webm"});
-    assemblageRec.ondataavailable=e=>{ if(e.data.size) morceaux.push(e.data); };
-    assemblageRec.onstop=()=>{
-      assemblageRec=null;
-      if(assemblageAnim) cancelAnimationFrame(assemblageAnim);
-      const url=URL.createObjectURL(new Blob(morceaux,{type:"video/webm"}));
-      $("lecteur").src=url; fermerTiroir();
-      toast(t.assemblageDone);
-    };
-    $("assemblage-etat").textContent=t.assemblageRecording;
-    assemblageRec.start(1000);
-    jouerAssemblage(performance.now());
-  };
-  const lireFile=()=>{try{return JSON.parse(localStorage.getItem("animot-wan-file")||"[]");}catch(e){return[];}};
-  $("wan-preparer").onclick=()=>{
-    const who=AnimotSocial.CAST[castKey][lang];
-    const d=AnimotWan.construireDemande(who,$("idee").value.trim()||"they plant a talking seed",
-      "spectacular opening shot, camera slowly pushing in");
-    $("wan-demande").value=AnimotWan.demandeCopiable(d);
-    $("wan-demande").style.display="block";
-    const f=lireFile(); f.push(d);
-    localStorage.setItem("animot-wan-file",JSON.stringify(f.slice(-20)));
-    $("wan-file").textContent=T[lang].queue(f.length);
-  };
-  $("wan-copier").onclick=async()=>{
-    if(!$("wan-demande").value)$("wan-preparer").click();
-    copier($("wan-demande").value);
-  };
-  $("wan-import").onchange=e=>{
-    const f=e.target.files[0]; if(!f)return;
-    $("lecteur").src=URL.createObjectURL(f); fermerTiroir();
-    toast(T[lang].imported+f.name+T[lang].importedEnd);
-  };
-  async function chargerEpisode(src,lire,silencieux){
-    try{
-      const r=await fetch(src,{method:"HEAD"});
-      if(!r.ok || !(r.headers.get("content-type")||"").includes("video")) throw new Error("absent");
-      $("lecteur").src=src; fermerTiroir();
-      $("consigne").textContent=T[lang].consigne;
-      if(lire) $("lecteur").play().catch(()=>{});
-    }catch(e){ if(!silencieux) toast(T[lang].missing); $("consigne").textContent=T[lang].missing; }
-  }
-  $("lecteur").addEventListener("error",()=>{
-    if($("lecteur").getAttribute("src")) $("consigne").textContent=T[lang].missing;
-  },true);
+  window.addEventListener("beforeunload", ()=>{
+    studio.dispose();
+    voice.dispose();
+    cleanupUrls();
+  });
+
   appliquerLangue();
-  montrer("p-menu");
-  chargerEpisode("animot-fruits-cinema2050-en.mp4",false,true);
-  if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+})();
 </script>
 </body>
 </html>

@@ -1,1 +1,20 @@
-{"background_color":"#0b0e22","description":"One idea, one cartoon, ready for your networks. Animals, fruits, herbs and plants talk.","display":"standalone","icons":[{"purpose":"any","sizes":"any","src":"icon.svg","type":"image/svg+xml"}],"lang":"en","name":"ANIMOT — everything talks","orientation":"portrait","scope":".","short_name":"ANIMOT","start_url":".","theme_color":"#10142e"}
+{
+  "background_color": "#070918",
+  "description": "Cinema-grade talking cartoons studio. Animals, fruits, herbs, plants and living objects talk with studio voices.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any maskable",
+      "sizes": "any",
+      "src": "icon.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "lang": "en",
+  "name": "ANIMOT Studio — everything talks",
+  "orientation": "portrait",
+  "scope": ".",
+  "short_name": "ANIMOT",
+  "start_url": ".",
+  "theme_color": "#0b0f26"
+}
