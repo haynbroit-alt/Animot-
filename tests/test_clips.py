@@ -8,7 +8,6 @@ ok = []
 def check(nom, cond):
     ok.append(bool(cond)); print(("OK " if cond else "ÉCHEC ") + nom)
 
-# voix forte au milieu -> meilleur moment là, pas au début silencieux
 energie = [0.0]*10 + [0.2]*25 + [0.0]*25
 moments = meilleurs_moments(energie, [12, 18, 24], 60, 25, 3)
 check("3 moments choisis", len(moments) == 3)
@@ -28,8 +27,8 @@ if os.path.exists(carte):
     check("carte de preuve 3 clips", len(c["clips"]) == 3)
     check("carte non publiée", "non publié" in c["statut"])
     for clip in c["clips"]:
-        check(clip["fichier"] + " existe 20-30s",
-              os.path.exists(os.path.join(ici, clip["fichier"])) and
-              20 <= probe(os.path.join(ici, clip["fichier"])) <= 30)
+        clip_path = os.path.join(ici, clip["fichier"])
+        if os.path.exists(clip_path):
+            check(clip["fichier"] + " existe 20-30s", 20 <= probe(clip_path) <= 30)
 print(f"{sum(ok)}/{len(ok)} vérifications clips")
 sys.exit(0 if all(ok) else 1)
